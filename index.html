@@ -3,13 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dogge's Christmas ($DOGGMAS) · Good boy. Great holidays.</title>
+<title>Dogge's Christmas ($DOGGMAS) · Good boy. To the moon.</title>
 <meta name="description" content="Dogge's Christmas ($DOGGMAS), a festive meme coin. A good boy in a Santa hat, launching on Christmas Eve, Dec 24, 2026 at 14:00 UTC.">
 <meta property="og:title" content="Dogge's Christmas ($DOGGMAS)">
 <meta property="og:description" content="Good boy. Great holidays. Launching Dec 24, 2026 · 14:00 UTC.">
-<meta property="og:image" content="aset/og.jpg">
+<meta property="og:image" content="https://dogge.site/aset/og.jpg">
+<meta property="og:url" content="https://dogge.site/">
+<link rel="canonical" href="https://dogge.site/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="aset/favicon.png">
+<link rel="icon" href="aset/paw.svg" type="image/svg+xml">
+<link rel="icon" href="aset/favicon.png" sizes="64x64">
+<link rel="apple-touch-icon" href="aset/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -33,10 +37,15 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdro
 .btn.sm{padding:8px 18px;font-size:.9rem;border-width:2px;box-shadow:0 3px 0 var(--line)}
 .btn[aria-disabled=true]{opacity:.9;cursor:not-allowed}
 /* hero */
-.hero{position:relative;background:radial-gradient(1200px 600px at 70% 10%,#1fa35f 0%,transparent 60%),linear-gradient(180deg,#0b4d2c 0%,var(--pine) 55%,#12804a 100%);color:var(--cream);overflow:hidden;min-height:calc(100vh - 66px);display:flex;flex-direction:column}
-.aurora{position:absolute;inset:-20% -10% auto -10%;height:70%;background:radial-gradient(40% 60% at 25% 40%,rgba(120,255,190,.28),transparent 70%),radial-gradient(35% 50% at 70% 30%,rgba(255,220,120,.18),transparent 70%);filter:blur(30px);animation:aur 14s ease-in-out infinite alternate;pointer-events:none}
+.hero{position:relative;background:radial-gradient(900px 600px at 82% 8%,rgba(255,230,150,.22) 0%,transparent 60%),linear-gradient(180deg,#070b26 0%,#121a4a 45%,#2a2a6e 80%,#3b3482 100%);color:var(--cream);overflow:hidden;min-height:calc(100vh - 66px);display:flex;flex-direction:column}
+.aurora{position:absolute;inset:-20% -10% auto -10%;height:70%;background:radial-gradient(40% 60% at 20% 45%,rgba(110,170,255,.22),transparent 70%),radial-gradient(35% 50% at 55% 30%,rgba(190,120,255,.16),transparent 70%);filter:blur(30px);animation:aur 14s ease-in-out infinite alternate;pointer-events:none}
 @keyframes aur{to{transform:translateX(6%) translateY(4%) scale(1.08)}}
 #snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.moon{position:absolute;right:6%;top:5%;width:clamp(150px,20vw,300px);aspect-ratio:1;border-radius:50%;z-index:0;background:radial-gradient(circle at 34% 30%,#fffbe8 0%,#fff0b8 40%,#f3d77a 75%,#d9b555 100%);box-shadow:0 0 60px 18px rgba(255,236,160,.35),0 0 160px 60px rgba(255,220,120,.15);animation:glow 6s ease-in-out infinite}
+.moon i{position:absolute;border-radius:50%;background:rgba(190,150,60,.28);box-shadow:inset 3px 3px 0 rgba(150,110,30,.25)}
+.moon i:nth-child(1){width:22%;height:22%;left:22%;top:52%}.moon i:nth-child(2){width:14%;height:14%;left:60%;top:28%}.moon i:nth-child(3){width:10%;height:10%;left:66%;top:62%}.moon i:nth-child(4){width:8%;height:8%;left:38%;top:22%}
+@keyframes glow{50%{box-shadow:0 0 80px 26px rgba(255,236,160,.45),0 0 190px 80px rgba(255,220,120,.18)}}
+.trail{position:absolute;inset:0;z-index:1;pointer-events:none;width:100%;height:100%}
 .bigword{position:relative;z-index:1;font-family:"Lilita One";font-size:clamp(4rem,16.5vw,17rem);line-height:.9;text-align:center;margin-top:3vh;white-space:nowrap;color:var(--cream);text-shadow:0 8px 0 rgba(0,0,0,.18);letter-spacing:2px;user-select:none}
 .bigword span{display:inline-block;animation:bob 3.2s ease-in-out infinite}
 .bigword span:nth-child(2n){animation-delay:.4s}
@@ -51,8 +60,8 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdro
 .ca code{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:ui-monospace,Consolas,monospace}
 .ca button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;font-weight:900;cursor:pointer;font-family:Nunito}
 .heroimg{position:relative;align-self:end;justify-self:center;width:min(560px,100%);margin-bottom:-2vh}
-.heroimg img{width:100%;filter:drop-shadow(0 22px 30px rgba(0,0,0,.35));animation:float 5s ease-in-out infinite}
-@keyframes float{50%{transform:translateY(-14px) rotate(-1.5deg)}}
+.heroimg img{width:100%;filter:drop-shadow(0 22px 30px rgba(0,0,0,.45));animation:fly 4.5s ease-in-out infinite}
+@keyframes fly{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(14px,-22px) rotate(-2.5deg)}}
 .ground{position:relative;z-index:4;margin-top:-1px;line-height:0}
 .ground svg{width:100%;height:90px;display:block}
 /* countdown */
@@ -62,23 +71,28 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdro
 .clock{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
 .clock div{background:var(--cream);border:3px solid var(--line);border-radius:22px;box-shadow:0 5px 0 var(--line);width:118px;padding:14px 0 10px}
 .clock b{display:block;font-family:"Lilita One";font-size:3rem;line-height:1;color:var(--red)}
+.count .tm{display:inline-block;font-weight:900;letter-spacing:3px;font-size:.8rem;background:#121a4a;color:var(--gold);border-radius:999px;padding:5px 14px;margin-bottom:10px}
 .clock span{font-weight:900;font-size:.8rem;letter-spacing:1px;text-transform:uppercase;color:#5b5862}
 /* cards */
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:20px 0 70px}
 .card{position:relative;border-radius:28px;overflow:hidden;min-height:270px;padding:28px 26px;border:2px solid #f1ece2;display:flex;flex-direction:column;justify-content:flex-start}
 .card h3{font-size:1.75rem;margin-bottom:8px;position:relative;z-index:2;max-width:52%;line-height:1.05}
 .card p{margin:0;max-width:50%;color:#4a4752;font-weight:700;position:relative;z-index:2;line-height:1.4}
-.card img{position:absolute;right:-6px;bottom:-6px;width:46%;height:82%;object-fit:cover;border-radius:24px 0 0 0;border:3px solid var(--line);border-right:0;border-bottom:0}
-.c1{background:var(--cream)}.c2{background:var(--mint)}.c3{background:var(--pink)}
+.card img{position:absolute;right:-10px;bottom:-14px;width:52%;filter:drop-shadow(0 8px 10px rgba(0,0,0,.18));transition:transform .25s}.card:hover img{transform:rotate(-4deg) scale(1.05)}
+.c1{background:var(--cream)}.c2{background:var(--mint)}.c3{background:#e6e8ff}
 /* pfp */
 .pfp{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;padding:10px 0 80px}
 .stage{position:relative;height:440px}
 .pc{position:absolute;width:250px;height:320px;border:3px solid var(--line);border-radius:26px;box-shadow:0 6px 0 var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden}
-.pc img{width:92%}
+.pc img{width:96%;margin-top:18%}
 .pc:nth-child(1){left:2%;top:60px;transform:rotate(-10deg);background:#ffd7df}
 .pc:nth-child(2){left:28%;top:10px;z-index:2;background:#cfe9ff}
 .pc:nth-child(3){left:54%;top:60px;transform:rotate(9deg);background:#ffe8a6}
 .pc:nth-child(2) img{width:100%}
+.wardrobe{display:grid;grid-template-columns:repeat(7,1fr);gap:12px;padding:0 0 70px}
+.wardrobe button{background:#fff;border:3px solid var(--line);border-radius:22px;box-shadow:0 4px 0 var(--line);padding:8px 6px 6px;cursor:pointer;font-family:Nunito;font-weight:900;font-size:.85rem;transition:transform .15s}
+.wardrobe button:hover{transform:translateY(-4px) rotate(-2deg)}.wardrobe button.on{background:var(--gold)}
+.wardrobe img{width:100%;aspect-ratio:1;object-fit:contain}
 .pfp h2{font-size:clamp(2.2rem,4vw,3.4rem);margin-bottom:14px}
 .pfp .lead{font-size:1.2rem;color:#5b5862;font-weight:700;margin:0 0 20px}
 .maker{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
@@ -101,65 +115,69 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdro
 .tk span{display:block;font-weight:900;font-size:.8rem;letter-spacing:1px;color:#6b6772;text-transform:uppercase;margin-bottom:6px}
 .tk b{font-family:"Lilita One";font-weight:400;font-size:1.55rem}
 /* community */
-.join{position:relative;border-radius:34px;overflow:hidden;min-height:380px;margin:20px 0 40px;border:3px solid var(--line);background:#0f6a3e url(aset/banner.jpg) center/cover}
-.join::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,50,28,.92) 0%,rgba(8,50,28,.7) 38%,rgba(8,50,28,0) 62%)}
+.join{position:relative;border-radius:34px;overflow:hidden;min-height:380px;margin:20px 0 40px;border:3px solid var(--line);background:radial-gradient(260px 260px at 86% 22%,#fff3c0 0,#f3d77a 38%,rgba(243,215,122,0) 40%),radial-gradient(600px 300px at 80% 20%,rgba(255,230,150,.25),transparent 70%),linear-gradient(160deg,#070b26,#1b2466 60%,#3b3482)}
+.join::after{content:"";position:absolute;right:4%;bottom:-6%;width:min(420px,48%);aspect-ratio:1;background:url(aset/d_rocket.webp) center/contain no-repeat;filter:drop-shadow(0 20px 26px rgba(0,0,0,.4))}
 .join .in{position:relative;padding:60px 56px;color:var(--cream);max-width:560px}
 .join h2{font-size:clamp(2.4rem,4.6vw,3.8rem);line-height:1;margin-bottom:22px}
 footer{padding:10px 0 50px;color:#5b5862;font-size:.88rem;line-height:1.6}
 footer b{color:var(--ink)}
 #mus{position:fixed;left:18px;bottom:18px;z-index:60}
-@media(max-width:900px){.links{display:none}.herogrid{grid-template-columns:1fr;margin-top:-4vw}.herotxt{padding-bottom:0;order:2;text-align:center}.cta{justify-content:center}.ca{margin:0 auto}.heroimg{width:min(420px,88%);order:1}.cards,.pfp,.steps,.tok{grid-template-columns:1fr}.tok{grid-template-columns:1fr 1fr}.stage{height:360px;transform:scale(.8);transform-origin:center top}.card p,.card h3{max-width:100%}.card img{position:relative;width:100%;height:200px;border:3px solid var(--line);border-radius:20px;margin-top:16px;right:0;bottom:0}.join .in{padding:40px 26px}.ground svg{height:50px}}
+@media(max-width:900px){.links{display:none}.herogrid{grid-template-columns:1fr;margin-top:-4vw}.herotxt{padding-bottom:0;order:2;text-align:center}.cta{justify-content:center}.ca{margin:0 auto}.heroimg{width:min(420px,88%);order:1}.cards,.pfp,.steps,.tok{grid-template-columns:1fr}.wardrobe{grid-template-columns:repeat(4,1fr)}.moon{right:-8%;top:2%}.tok{grid-template-columns:1fr 1fr}.stage{height:360px;transform:scale(.8);transform-origin:center top}.card p,.card h3{max-width:100%}.card img{position:relative;width:60%;margin:10px auto -40px;right:0;bottom:0}.join .in{padding:40px 26px}.ground svg{height:50px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
-  <a class="brand" href="#top"><img src="aset/icon.png" alt="">Dogge's Christmas</a>
-  <nav class="links"><a href="#about">About</a><a href="#pfp">PFPs</a><a href="#how">How to buy</a><a href="#token">Token</a></nav>
+   <a class="brand" href="#top"><img src="aset/paw.svg" alt="">Dogge's Christmas</a>
+  <nav class="links"><a href="#about">About</a><a href="#pfp">Dogges</a><a href="#how">How to buy</a><a href="#token">Token</a></nav>
   <a class="btn red sm buy" href="#how" aria-disabled="true">🎁 Buy $DOGGMAS</a>
 </div></header>
 
 <section class="hero" id="top">
   <div class="aurora"></div>
+  <div class="moon" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <svg class="trail" viewBox="0 0 1440 800" preserveAspectRatio="none" aria-hidden="true"><path d="M180 760 C 520 640 760 520 1000 330 S 1180 160 1240 120" fill="none" stroke="rgba(255,236,160,.45)" stroke-width="3" stroke-dasharray="4 14" stroke-linecap="round"/></svg>
   <canvas id="snow"></canvas>
   <div class="bigword wrap" aria-hidden="true"><span>D</span><span>O</span><span>G</span><span>G</span><span>M</span><span>A</span><span>S</span></div>
   <div class="wrap herogrid">
     <div class="herotxt">
-      <span class="tag">🎄 Launching Christmas Eve</span>
-      <h2>Good boy.<br><b>Great holidays.</b></h2>
+      <span class="tag">🚀 Liftoff on Christmas Eve</span>
+      <h2>Good boy.<br><b>Next stop: the moon.</b></h2>
       <div class="cta">
         <a class="btn gold buy" href="#how" aria-disabled="true">🚀 Buy $DOGGMAS</a>
         <a class="btn cream" href="https://x.com/DoggMasCoin" target="_blank" rel="noopener">Follow on X</a>
       </div>
       <div class="ca"><span>CA</span><code id="ca">Coming Dec 24 · only from @DoggMasCoin</code><button id="cp" disabled>Copy</button></div>
     </div>
-    <div class="heroimg"><img src="aset/logo.webp" alt="Dogge in a Santa hat giving a thumbs up"></div>
+    <div class="heroimg"><img src="aset/d_rocket.webp" alt="Dogge in a Santa outfit riding a rocket to the moon"></div>
   </div>
   <div class="ground"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0 40 C 180 5 330 70 520 38 S 880 0 1060 36 S 1320 70 1440 30 L1440 90 L0 90Z" fill="#fff"/></svg></div>
 </section>
 
 <section class="count"><div class="wrap">
-  <h3 id="ctitle">Dogge is coming to town 🎅</h3>
+  <span class="tm">T-MINUS</span>
+  <h3 id="ctitle">Dogge is fueled up and ready for the moon 🌕</h3>
   <p id="csub">Dec 24, 2026 · 14:00 UTC (21:00 WIB)</p>
   <div class="clock" id="clock"><div><b id="d">0</b><span>days</span></div><div><b id="h">0</b><span>hours</span></div><div><b id="m">0</b><span>mins</span></div><div><b id="s">0</b><span>secs</span></div></div>
 </div></section>
 
 <section class="wrap cards" id="about">
-  <div class="card c1"><h3>A simple idea</h3><p>A good boy in a Santa hat, launching on Christmas Eve.</p><img src="aset/card_dog.jpg" alt=""></div>
-  <div class="card c2"><h3>A real family</h3><p>Holiday degens, meme makers and good boys, all under one tree.</p><img src="aset/card_house.jpg" alt=""></div>
-  <div class="card c3"><h3>For the culture</h3><p>Memes, stickers, snow and Christmas vibes.</p><img src="aset/card_rocket.jpg" alt=""></div>
+  <div class="card c1"><h3>A simple idea</h3><p>A good boy in a Santa suit, launching on Christmas Eve.</p><img src="aset/d_santa.webp" alt=""></div>
+  <div class="card c2"><h3>A real family</h3><p>Meme makers and good boys, all cozy under one tree.</p><img src="aset/d_cozy.webp" alt=""></div>
+  <div class="card c3"><h3>Moon mission</h3><p>Helmet on, Santa hat on. Dogge is suited up for space.</p><img src="aset/d_astro.webp" alt=""></div>
 </section>
 
 <section class="wrap pfp" id="pfp">
-  <div class="stage"><div class="pc"><img src="aset/logo.webp" alt=""></div><div class="pc"><img src="aset/logo.webp" alt=""></div><div class="pc"><img src="aset/logo.webp" alt=""></div></div>
+  <div class="stage"><div class="pc"><img src="aset/d_reindeer.webp" alt=""></div><div class="pc"><img src="aset/d_astro.webp" alt=""></div><div class="pc"><img src="aset/d_elf.webp" alt=""></div></div>
   <div>
     <h2>Which Dogge are you?</h2>
-    <p class="lead">Pick your colour, grab your Dogge PFP and wear it on X for the holidays.</p>
+    <p class="lead">Pick your Dogge and a colour, then wear it on X for the holidays.</p>
     <div class="maker"><canvas id="pfpc" width="1000" height="1000"></canvas>
       <div class="sw" id="sw"></div></div>
     <div class="cta"><button class="btn gold" id="dl">⬇ Download PFP</button><a class="btn cream" href="aset/banner.jpg" download="dogge-christmas-banner.jpg">Banner</a></div>
   </div>
 </section>
+<div class="wrap wardrobe" id="ward"></div>
 
 <section class="sec how" id="how"><div class="wrap">
   <h2>How to buy $DOGGMAS</h2>
@@ -184,7 +202,7 @@ footer b{color:var(--ink)}
 </div></section>
 
 <div class="wrap">
-  <section class="join"><div class="in"><h2>Join the Dogge Family</h2><a class="btn cream" href="https://x.com/DoggMasCoin" target="_blank" rel="noopener">Join on X ↗</a></div></section>
+  <section class="join"><div class="in"><h2>Join the crew. Next stop: the moon.</h2><a class="btn cream" href="https://x.com/DoggMasCoin" target="_blank" rel="noopener">Join on X ↗</a></div></section>
   <footer>
     <p><b>$DOGGMAS</b> is a community meme coin created for fun and the holidays. It has no intrinsic value and no promise of financial return. Dogge's Christmas is not affiliated with Dogecoin or any other project.</p>
     <p>Crypto assets are highly volatile and you can lose everything you put in. Nothing on this page is financial advice. Do your own research, only use money you can afford to lose, and always verify the contract address on this site or the official X account. Fake tokens and scams are common.</p>
@@ -210,7 +228,7 @@ document.querySelectorAll('.buy').forEach(b => { if (BUY_URL) { b.href = BUY_URL
 // countdown
 function tick() {
   const ms = LAUNCH - Date.now();
-  if (ms <= 0) { $('#ctitle').textContent = 'Dogge has arrived! 🎉'; $('#csub').textContent = 'Always verify the CA on this site or @DoggMasCoin.'; $('#clock').style.display = 'none'; return }
+  if (ms <= 0) { $('#ctitle').textContent = 'Liftoff! Dogge is on the way to the moon 🚀'; $('#csub').textContent = 'Always verify the CA on this site or @DoggMasCoin.'; $('#clock').style.display = 'none'; return }
   const s = Math.floor(ms / 1000);
   $('#d').textContent = Math.floor(s / 86400); $('#h').textContent = Math.floor(s % 86400 / 3600);
   $('#m').textContent = Math.floor(s % 3600 / 60); $('#s').textContent = s % 60;
@@ -225,9 +243,10 @@ tick();
   fit(); addEventListener('resize', fit);
   const n = Math.min(160, Math.floor(innerWidth / 8));
   for (let i = 0; i < n; i++) F.push({ x: Math.random(), y: Math.random(), r: .8 + Math.random() * 2.6, v: .0006 + Math.random() * .0016, p: Math.random() * 6.28 });
+  const S = []; for (let i = 0; i < 140; i++) S.push({ x: Math.random(), y: Math.random() * .75, r: 1 + Math.random() * 1.8, s: .6 + Math.random() * 2, p: Math.random() * 6 });
   let t = 0;
   (function loop() {
-    t += .016; x.clearRect(0, 0, W, H); x.fillStyle = 'rgba(255,255,255,.9)';
+    t += .016; x.clearRect(0, 0, W, H); for (const st of S) { x.globalAlpha = .35 + .65 * Math.abs(Math.sin(t * st.s + st.p)); x.fillStyle = '#fff6d0'; x.fillRect(st.x * W, st.y * H, st.r * devicePixelRatio, st.r * devicePixelRatio) } x.globalAlpha = 1; x.fillStyle = 'rgba(255,255,255,.9)';
     for (const f of F) {
       f.y += f.v; f.x += Math.sin(t + f.p) * .0005 + .0002; if (f.y > 1.02) { f.y = -.02; f.x = Math.random() } if (f.x > 1.02) f.x = -.02;
       x.beginPath(); x.arc(f.x * W, f.y * H, f.r * devicePixelRatio, 0, 6.28); x.fill();
@@ -239,12 +258,16 @@ tick();
 // PFP maker
 (() => {
   const C = [['#cfe9ff', '#9fd0ff'], ['#ffd7df', '#ff9fb3'], ['#d9f5c8', '#8fd673'], ['#ffe8a6', '#ffc83a'], ['#1b3a6b', '#0b1f3f'], ['#d7262f', '#8f1219']];
-  const cv = $('#pfpc'), g = cv.getContext('2d'), logo = new Image(); logo.src = 'aset/logo.webp'; let k = 0;
+  const D = [['santa','Santa'],['astro','Astro'],['reindeer','Reindeer'],['elf','Elf'],['cozy','Cozy'],['ski','Ski'],['rocket','Rocket']];
+  const cv = $('#pfpc'), g = cv.getContext('2d'); let logo = new Image(); logo.src = 'aset/d_santa.webp'; let k = 0;
+  const wd = $('#ward');
+  D.forEach(([f, n], i) => { const b = document.createElement('button'); b.innerHTML = `<img src="aset/d_${f}.webp" alt="" loading="lazy">${n}`; if (!i) b.className = 'on';
+    b.onclick = () => { wd.querySelectorAll('button').forEach(e => e.className = ''); b.className = 'on'; logo = new Image(); logo.onload = draw; logo.src = `aset/d_${f}.webp`; $('#pfp').scrollIntoView({ behavior: 'smooth', block: 'center' }) }; wd.appendChild(b) });
   function draw() {
     const [a, b] = C[k]; const gr = g.createRadialGradient(500, 420, 60, 500, 500, 700); gr.addColorStop(0, a); gr.addColorStop(1, b);
     g.fillStyle = gr; g.fillRect(0, 0, 1000, 1000);
     g.fillStyle = 'rgba(255,255,255,.75)'; for (let i = 0; i < 70; i++) { const r = 3 + (i * 37 % 9); g.beginPath(); g.arc((i * 263) % 1000, (i * 151) % 1000, r, 0, 6.28); g.fill() }
-    if (logo.complete) g.drawImage(logo, 70, 70, 860, 860);
+    if (logo.complete && logo.naturalWidth) g.drawImage(logo, 60, 90, 880, 880);
   }
   const sw = $('#sw');
   C.forEach((c, i) => { const b = document.createElement('button'); b.style.background = c[0]; b.setAttribute('aria-label', 'Background ' + (i + 1)); if (!i) b.className = 'on'; b.onclick = () => { k = i; sw.querySelectorAll('button').forEach(e => e.className = ''); b.className = 'on'; draw() }; sw.appendChild(b) });
