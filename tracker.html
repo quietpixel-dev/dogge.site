@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dogge Flight Tracker · Dogge's Christmas ($DOGGMAS)</title>
+<meta name="description" content="On Christmas Eve Dogge flies his candy-cane rocket around the world, following midnight from city to city. Track him live and ask him to stop by.">
+<meta property="og:title" content="Dogge Flight Tracker 🚀🎁">
+<meta property="og:description" content="Follow Dogge's candy-cane rocket around the world on Christmas Eve.">
+<meta property="og:image" content="https://dogge.site/aset/og-tracker.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="aset/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="aset3d/sub.css">
+<style>
+.map{position:relative;margin-top:22px;border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 90px #000a;aspect-ratio:2.4/1;background:#06112c}
+.map canvas{position:absolute;inset:0;width:100%;height:100%}
+.badge{position:absolute;left:16px;top:14px;display:flex;align-items:center;gap:8px;background:#060d22d9;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font:900 13px Nunito;letter-spacing:.08em}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--dim)}
+.badge.live .dot{background:#ff4b4b;box-shadow:0 0 0 0 #ff4b4b;animation:pulse 1.4s infinite}
+.badge.demo .dot{background:var(--gold)}
+@keyframes pulse{70%{box-shadow:0 0 0 10px #ff4b4b00}}
+.ctl{position:absolute;right:14px;top:12px;display:flex;gap:8px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px}
+.stats div{padding:16px 18px}
+.stats small{display:block;font:800 11px Nunito;letter-spacing:.14em;color:var(--dim)}
+.stats b{display:block;font:400 26px 'Lilita One',sans-serif;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.two{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;margin-top:16px}
+.two>div{padding:22px}
+.two h3{font:900 20px Nunito;margin-bottom:10px}
+.log{list-style:none;max-height:260px;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.log li{font-size:14px;line-height:1.4;color:var(--dim);padding:8px 12px;border-radius:10px;background:#ffffff08}
+.log li b{color:var(--snow)}
+select{width:100%;font:800 16px Nunito;color:var(--snow);background:#060d22;border:1.5px solid #ffffff33;border-radius:12px;padding:12px 14px;margin:6px 0 12px}
+.eta{font-size:15px;line-height:1.5;color:var(--dim);min-height:46px}
+.eta b{color:var(--gold)}
+@media(max-width:820px){.map{aspect-ratio:1.6/1}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats b{font-size:21px}.two{grid-template-columns:1fr}.ctl{top:auto;bottom:10px;right:10px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+ <section class="hero">
+  <h1>Dogge <em>Flight Tracker.</em></h1>
+  <p class="lead">On Christmas Eve Dogge takes his candy-cane rocket around the world, following midnight from one city to the next. He drops gifts, steals one cookie per city and calls it "fuel".</p>
+  <div class="map" id="map">
+   <canvas id="cv"></canvas>
+   <div class="badge" id="badge"><span class="dot"></span><span id="mode">PRE-FLIGHT</span></div>
+   <div class="ctl"><button class="pill gold sm" id="demo">▶ Watch a test flight</button></div>
+  </div>
+  <div class="stats">
+   <div class="card"><small>STATUS</small><b id="st">Fueling up</b></div>
+   <div class="card"><small>NOW OVER</small><b id="over">The North Pole</b></div>
+   <div class="card"><small>GIFTS DROPPED</small><b id="gifts">0</b></div>
+   <div class="card"><small>CITIES VISITED</small><b id="cities">0</b></div>
+  </div>
+  <div class="two">
+   <div class="card"><h3>📡 Flight log</h3><ul class="log" id="log"><li>Dogge is on the pad, checking the rocket and the snacks. The live flight starts on Christmas Eve, when midnight reaches the first time zone.</li></ul></div>
+   <div class="card"><h3>🎁 Ask Dogge to stop by</h3>
+    <p class="note">Pick your city. It stays on your device only: nothing is sent anywhere.</p>
+    <select id="pick"><option value="">Choose a city…</option></select>
+    <div class="eta" id="eta">He will pin it on the map and tell you when he gets there.</div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><button class="pill ghost sm" id="share" disabled>Share on X</button></div>
+   </div>
+  </div>
+  <p class="note" style="margin-top:14px">Just for fun. Dogge follows midnight by longitude, so his times are approximate. This is not an official Santa tracker and is not affiliated with NORAD or any agency.</p>
+ </section>
+</main>
+
+<script src="aset3d/config.js"></script>
+<script src="aset3d/sub.js"></script>
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const C = [
+['Suva',178.44,-18.14,.3],['Auckland',174.76,-36.85,1.7],['Melbourne',144.96,-37.81,5],['Sydney',151.21,-33.87,5.3],['Tokyo',139.69,35.69,37],['Osaka',135.5,34.69,19],['Seoul',126.98,37.57,26],['Taipei',121.56,25.03,7],['Shanghai',121.47,31.23,29],['Manila',120.98,14.6,14],['Perth',115.86,-31.95,2.1],['Beijing',116.4,39.9,21],['Hong Kong',114.17,22.32,7.5],['Ulaanbaatar',106.9,47.9,1.6],['Hanoi',105.85,21.03,8],['Singapore',103.82,1.35,5.9],['Kuala Lumpur',101.69,3.14,8],['Bangkok',100.5,13.75,11],['Dhaka',90.41,23.81,22],['Delhi',77.21,28.61,32],['Mumbai',72.88,19.08,21],['Karachi',67.01,24.86,17],['Dubai',55.27,25.2,3.5],['Tehran',51.39,35.69,9],['Riyadh',46.68,24.71,7.6],['Addis Ababa',38.75,9.03,5],['Moscow',37.62,55.76,12.6],['Nairobi',36.82,-1.29,5],['Cairo',31.24,30.04,21],['Kyiv',30.52,50.45,3],['Istanbul',28.98,41.01,15.6],['Johannesburg',28.05,-26.2,6],['Helsinki',24.94,60.17,1.3],['Athens',23.73,37.98,3.1],['Warsaw',21.01,52.23,1.8],['Cape Town',18.42,-33.92,4.8],['Stockholm',18.07,59.33,1.6],['Berlin',13.4,52.52,3.6],['Rome',12.5,41.9,4.3],['Amsterdam',4.9,52.37,1.2],['Lagos',3.38,6.52,15],['Paris',2.35,48.86,11],['London',-0.13,51.51,9.5],['Accra',-0.19,5.6,2.6],['Madrid',-3.7,40.42,6.7],['Dublin',-6.26,53.35,1.4],['Lisbon',-9.14,38.72,3],['Reykjavik',-21.9,64.15,.2],['Rio de Janeiro',-43.17,-22.91,13.6],['São Paulo',-46.63,-23.55,22],['Nuuk',-51.7,64.18,.02],['Buenos Aires',-58.38,-34.6,15],['Santiago',-70.67,-33.45,6.9],['New York',-74.0,40.71,18.9],['Bogotá',-74.07,4.71,11],['Lima',-77.04,-12.05,10.9],['Toronto',-79.38,43.65,6.2],['Miami',-80.19,25.76,6.1],['Havana',-82.37,23.11,2.1],['Chicago',-87.63,41.88,9.5],['Mexico City',-99.13,19.43,21.8],['Denver',-104.99,39.74,2.9],['Los Angeles',-118.24,34.05,13],['San Francisco',-122.42,37.77,4.7],['Vancouver',-123.12,49.28,2.6],['Anchorage',-149.9,61.22,.4],['Honolulu',-157.86,21.31,1]
+].map(([n, lon, lat, w]) => ({ n, lon, lat, w }));
+C.sort((a, b) => b.lon - a.lon);
+const SNACK = ['ate one cookie', 'checked the list twice', 'waved with his left paw', 'dropped a squeaky bone', 'did a tiny barrel roll', 'refuelled on hot cocoa', 'honked the rocket horn', 'took a selfie with the moon', 'lost a mitten, found it', 'counted the stockings', 'said "good boy" to himself', 'delivered extra socks'];
+
+// flight window: midnight Dec 24→25 crossing every longitude, year adapts
+function windowFor(y) { const mid = Date.UTC(y, 11, 25, 0, 0, 0); return { mid, start: mid - 12 * 36e5, end: mid + 12 * 36e5 } }
+let Y = new Date().getUTCFullYear(); let Wn = windowFor(Y);
+if (Date.now() > Wn.end + 36e5 * 24 * 3) { Y++; Wn = windowFor(Y) }        // after Dec 28 → next year
+const when = c => Wn.mid - c.lon / 15 * 36e5;                                 // local solar midnight
+C.forEach(c => c.t = when(c));
+const totalW = C.reduce((s, c) => s + c.w, 0);
+
+// map
+const box = $('map'), cv = $('cv'), g = cv.getContext('2d');
+const rk = new Image(); rk.src = 'aset3d/rocket.webp';
+let W, H, dpr, land = null;
+const LAT0 = 84, LAT1 = -58;
+const px = lon => (lon + 180) / 360 * W, py = lat => (LAT0 - lat) / (LAT0 - LAT1) * H;
+function fit() { dpr = Math.min(2, devicePixelRatio || 1); W = box.clientWidth; H = box.clientHeight; cv.width = W * dpr; cv.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0) }
+fit(); addEventListener('resize', fit);
+fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/land-110m.json').then(r => r.json()).then(t => {
+  const [sx, sy] = t.transform.scale, [tx, ty] = t.transform.translate;
+  const arcs = t.arcs.map(a => { let x = 0, y = 0; return a.map(([dx, dy]) => { x += dx; y += dy; return [x * sx + tx, y * sy + ty] }) });
+  const arc = i => i < 0 ? arcs[~i].slice().reverse() : arcs[i];
+  const ring = r => r.flatMap((i, k) => { const a = arc(i); return k ? a.slice(1) : a });
+  const o = t.objects.land, geos = o.type === 'GeometryCollection' ? o.geometries : [o], polys = [];
+  for (const ge of geos) { if (ge.type === 'Polygon') polys.push(ge.arcs.map(ring)); else if (ge.type === 'MultiPolygon') ge.arcs.forEach(p => polys.push(p.map(ring))) }
+  land = polys;
+}).catch(() => { land = [] });
+
+// state
+let mode = 'pre', demoStart = 0, DEMO = 48000, lastIdx = -1, pick = localStorage.getItem('dogge-city') || '';
+function simNow() {
+  if (mode === 'demo') { const f = (performance.now() - demoStart) / DEMO; if (f >= 1) { endDemo(); return Wn.end } return Wn.start + f * (Wn.end - Wn.start) }
+  return Date.now();
+}
+function setMode() {
+  if (mode === 'demo') return;
+  const n = Date.now(); mode = n < Wn.start ? 'pre' : n < Wn.end ? 'live' : 'done';
+}
+setMode();
+function endDemo() { mode = 'x'; setMode(); $('demo').textContent = '▶ Watch a test flight'; lastIdx = -1; $('log').innerHTML = ''; logInit() }
+$('demo').onclick = () => {
+  if (mode === 'demo') { endDemo(); return }
+  mode = 'demo'; demoStart = performance.now(); lastIdx = -1; $('log').innerHTML = ''; $('demo').textContent = '■ Stop test flight';
+  addLog('<b>Test flight.</b> Dogge is speed-running Christmas Eve so you can see the route.');
+};
+function addLog(h) { const li = document.createElement('li'); li.innerHTML = h; $('log').prepend(li); while ($('log').children.length > 40) $('log').lastChild.remove() }
+function logInit() {
+  if (mode === 'pre') addLog('Dogge is on the pad, checking the rocket and the snacks. The live flight starts on Christmas Eve, when midnight reaches the first time zone.');
+  if (mode === 'done') addLog('<b>Mission complete.</b> Every city got its gifts. Dogge is asleep in the rocket. See you next Christmas.');
+}
+
+function position(t) {
+  if (t <= C[0].t) { const f = Math.max(0, 1 - (C[0].t - t) / 36e5); return { lon: 180 - (180 - C[0].lon) * f, lat: 80 - (80 - C[0].lat) * f, i: -1 } }
+  for (let i = 0; i < C.length - 1; i++) { const a = C[i], b = C[i + 1]; if (t < b.t) { const f = (t - a.t) / (b.t - a.t); const e = f < .5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2; return { lon: a.lon + (b.lon - a.lon) * e, lat: a.lat + (b.lat - a.lat) * e, i, f } } }
+  const z = C[C.length - 1], f = Math.min(1, (t - z.t) / 36e5); return { lon: z.lon - (180 + z.lon) * f, lat: z.lat + (80 - z.lat) * f, i: C.length - 1 };
+}
+const fmt = n => n >= 1e9 ? (n / 1e9).toFixed(2) + 'B' : n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : n >= 1e3 ? (n / 1e3).toFixed(1) + 'K' : Math.floor(n) + '';
+
+function draw() {
+  const t = simNow(), P = position(t), active = mode === 'live' || mode === 'demo';
+  g.clearRect(0, 0, W, H);
+  // ocean
+  const oc = g.createLinearGradient(0, 0, 0, H); oc.addColorStop(0, '#0a1a46'); oc.addColorStop(1, '#050d27'); g.fillStyle = oc; g.fillRect(0, 0, W, H);
+  // graticule
+  g.strokeStyle = '#ffffff0d'; g.lineWidth = 1;
+  for (let lo = -180; lo <= 180; lo += 30) { g.beginPath(); g.moveTo(px(lo), 0); g.lineTo(px(lo), H); g.stroke() }
+  for (let la = -60; la <= 80; la += 20) { g.beginPath(); g.moveTo(0, py(la)); g.lineTo(W, py(la)); g.stroke() }
+  // christmas side (east of the midnight line) glows warm
+  const ml = active ? Math.max(-180, Math.min(180, 180 - (t - Wn.start) / (Wn.end - Wn.start) * 360)) : (mode === 'done' ? -180 : 180);
+  if (ml < 180) { const gr = g.createLinearGradient(px(ml), 0, px(ml) + 90, 0); gr.addColorStop(0, '#ffcf3f30'); gr.addColorStop(1, '#ffcf3f0c'); g.fillStyle = gr; g.fillRect(px(ml), 0, W - px(ml), H) }
+  // land
+  if (land) {
+    g.beginPath();
+    for (const p of land) for (const r of p) { let pl = null; r.forEach(([lo, la], k) => { const x = px(lo), y = py(la); (k && Math.abs(lo - pl) < 180) ? g.lineTo(x, y) : g.moveTo(x, y); pl = lo }) }
+    g.fillStyle = '#1a2d66'; g.fill('evenodd'); g.strokeStyle = '#3d5aa8'; g.lineWidth = .7; g.stroke();
+  }
+  // midnight line
+  if (active) { g.strokeStyle = '#ffcf3faa'; g.setLineDash([4, 6]); g.lineWidth = 1.5; g.beginPath(); g.moveTo(px(ml), 0); g.lineTo(px(ml), H); g.stroke(); g.setLineDash([]); g.fillStyle = '#ffcf3f'; g.font = '800 11px Nunito'; g.fillText('MIDNIGHT', Math.min(W - 70, px(ml) + 6), 16) }
+  // route trail
+  let visited = 0, giftsN = 0;
+  g.strokeStyle = '#ff5a5a88'; g.lineWidth = 1.6; g.beginPath(); let started = false;
+  for (const c of C) { if (c.t <= t) { visited++; giftsN += c.w; const x = px(c.lon), y = py(c.lat); started ? g.lineTo(x, y) : (g.moveTo(x, y), started = true) } }
+  if (started && active) g.lineTo(px(P.lon), py(P.lat)); g.stroke();
+  // cities
+  const now = performance.now();
+  for (const c of C) {
+    const done = c.t <= t, x = px(c.lon), y = py(c.lat), me = c.n === pick;
+    if (done) { g.fillStyle = '#ffcf3f'; g.shadowColor = '#ffcf3f'; g.shadowBlur = 10 } else { g.fillStyle = '#ffffff66'; g.shadowBlur = 0 }
+    g.beginPath(); g.arc(x, y, done ? 3.2 : 2.2, 0, 7); g.fill(); g.shadowBlur = 0;
+    if (me) { g.fillStyle = '#e3262f'; g.beginPath(); g.arc(x, y - 12, 7, Math.PI, 0); g.lineTo(x, y - 1); g.closePath(); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.arc(x, y - 12, 2.6, 0, 7); g.fill(); g.font = '900 12px Nunito'; g.fillStyle = '#fff'; g.fillText(c.n, x + 9, y - 10) }
+  }
+  // north pole marker before the flight
+  // rocket
+  const rx = px(P.lon), ry = py(Math.min(82, P.lat)), sz = Math.max(34, W / 20);
+  g.save(); g.translate(rx, ry); g.rotate(-Math.PI / 2 + Math.sin(now / 400) * .08);
+  if (active) { const fl = sz * (.35 + Math.random() * .15); const gr = g.createLinearGradient(0, sz * .45, 0, sz * .45 + fl); gr.addColorStop(0, '#fff3b0'); gr.addColorStop(1, '#ff6a0000'); g.fillStyle = gr; g.beginPath(); g.ellipse(0, sz * .45 + fl / 2, sz * .09, fl / 2, 0, 0, 7); g.fill() }
+  if (rk.complete && rk.naturalWidth) { const w = sz * rk.naturalWidth / rk.naturalHeight; g.drawImage(rk, -w / 2, -sz / 2, w, sz) }
+  g.restore();
+  // stats
+  $('mode').textContent = mode === 'live' ? 'LIVE · CHRISTMAS EVE' : mode === 'demo' ? 'TEST FLIGHT' : mode === 'done' ? 'MISSION COMPLETE' : 'PRE-FLIGHT';
+  $('badge').className = 'badge ' + (mode === 'live' ? 'live' : mode === 'demo' ? 'demo' : '');
+  $('st').textContent = mode === 'pre' ? 'Fueling up' : mode === 'done' ? 'Asleep in the rocket' : P.i < 0 ? 'Leaving the North Pole' : P.i >= C.length - 1 ? 'Heading home' : 'Delivering';
+  const near = P.i < 0 ? (active ? 'Over the Pacific' : 'The North Pole') : P.i >= C.length - 1 ? (mode === 'done' ? 'The North Pole' : 'Over the Pacific') : (P.f < .5 ? C[P.i] : C[P.i + 1]).n;
+  $('over').textContent = near;
+  const gf = active || mode === 'done' ? (giftsN / totalW) * 2.1e9 + (active && P.i >= 0 && P.i < C.length - 1 ? C[P.i + 1].w / totalW * 2.1e9 * P.f : 0) : 0;
+  $('gifts').textContent = fmt(gf); $('cities').textContent = `${visited} / ${C.length}`;
+  // log new cities
+  if (active && P.i !== lastIdx && P.i >= 0) { for (let k = Math.max(0, lastIdx + 1); k <= Math.min(P.i, C.length - 1); k++) { const c = C[k]; addLog(`<b>${c.n}</b>: gifts dropped. Dogge ${SNACK[(k * 7) % SNACK.length]}.`) } lastIdx = P.i }
+  requestAnimationFrame(draw);
+}
+logInit(); requestAnimationFrame(draw);
+setInterval(() => { if (mode !== 'demo') { const m = mode; setMode(); if (m !== mode) { $('log').innerHTML = ''; lastIdx = -1; logInit() } } }, 5000);
+
+// ask dogge to stop by
+[...C].sort((a, b) => a.n.localeCompare(b.n)).forEach(c => { const o = document.createElement('option'); o.value = c.n; o.textContent = c.n; $('pick').append(o) });
+function showPick() {
+  const c = C.find(x => x.n === pick); $('share').disabled = !c;
+  if (!c) { $('eta').innerHTML = 'He will pin it on the map and tell you when he gets there.'; return }
+  let local = ''; try { local = new Date(c.t).toLocaleString(undefined, { weekday: 'short', hour: '2-digit', minute: '2-digit' }) } catch (e) {}
+  const past = Date.now() > c.t && mode !== 'pre';
+  $('eta').innerHTML = past ? `Dogge already flew over <b>${c.n}</b>. He says the cookies there were excellent.` : `Dogge reaches <b>${c.n}</b> around midnight on Christmas Eve, about <b>${local}</b> on your clock. Leave a cookie out.`;
+}
+$('pick').value = pick; showPick();
+$('pick').onchange = e => { pick = e.target.value; localStorage.setItem('dogge-city', pick); showPick() };
+$('share').onclick = () => shareX(`I asked Dogge to bring gifts to ${pick} this Christmas Eve 🚀🎁\nHe says he'll be there around midnight. Track his rocket:\n\ndogge.site/tracker.html\n@DoggMasCoin $DOGGMAS`);
+})();
+</script>
+</body>
+</html>

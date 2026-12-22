@@ -1,289 +1,373 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dogge's Christmas ($DOGGMAS) · Good boy. To the moon.</title>
-<meta name="description" content="Dogge's Christmas ($DOGGMAS), a festive meme coin. A good boy in a Santa hat, launching on Christmas Eve, Dec 24, 2026 at 14:00 UTC.">
+<title>Dogge's Christmas ($DOGGMAS) · Good boy. Bad at waiting.</title>
+<meta name="description" content="Dogge's Christmas ($DOGGMAS), a festive meme coin. A good boy in a Santa hat with a rocket. Official links only: dogge.site and @DoggMasCoin.">
 <meta property="og:title" content="Dogge's Christmas ($DOGGMAS)">
-<meta property="og:description" content="Good boy. Great holidays. Launching Dec 24, 2026 · 14:00 UTC.">
+<meta property="og:description" content="Good boy. Bad at waiting. He's on the launch pad.">
 <meta property="og:image" content="https://dogge.site/aset/og.jpg">
 <meta property="og:url" content="https://dogge.site/">
-<link rel="canonical" href="https://dogge.site/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="aset/paw.svg" type="image/svg+xml">
-<link rel="icon" href="aset/favicon.png" sizes="64x64">
+<link rel="icon" href="aset/favicon.png">
 <link rel="apple-touch-icon" href="aset/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="aset3d/bg.webp">
 <style>
-:root{--ink:#1b1a1f;--cream:#fff6e4;--red:#d7262f;--red2:#b31b23;--gold:#ffc83a;--gold2:#f2a516;--pine:#0f6a3e;--pine2:#0a4f2e;--mint:#e7f7ec;--pink:#fde9ee;--sky:#eaf3ff;--line:#1b1a1f}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:#fff;overflow-x:hidden}
-h1,h2,h3,.disp{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;letter-spacing:.5px;margin:0}
+:root{--night:#060d22;--ink:#0b1430;--gold:#ffcf3f;--gold2:#ffb21a;--red:#e3262f;--snow:#f4f7ff;--dim:#aab6d3}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--night);color:var(--snow);font-family:Nunito,system-ui,sans-serif;scroll-behavior:smooth}
+html,body{overflow-x:clip}
+img{display:block;max-width:100%}
 a{color:inherit}
-img{max-width:100%;display:block}
-.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+
 /* nav */
-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:2px solid #f1ece2}
-.nav{display:flex;align-items:center;justify-content:space-between;height:66px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Lilita One";font-size:1.35rem}
-.brand img{width:40px;height:40px}
-.links{display:flex;gap:26px;font-weight:800;font-size:.95rem}
-.links a{text-decoration:none}.links a:hover{color:var(--red)}
-.btn{display:inline-flex;align-items:center;gap:8px;border:3px solid var(--line);border-radius:999px;padding:12px 26px;font-weight:900;font-size:1.05rem;text-decoration:none;cursor:pointer;transition:transform .15s,box-shadow .15s;box-shadow:0 4px 0 var(--line);font-family:Nunito}
-.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--line)}.btn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--line)}
-.btn.gold{background:var(--gold)}.btn.red{background:var(--red);color:#fff}.btn.cream{background:var(--cream);color:var(--ink)}
-.btn.sm{padding:8px 18px;font-size:.9rem;border-width:2px;box-shadow:0 3px 0 var(--line)}
-.btn[aria-disabled=true]{opacity:.9;cursor:not-allowed}
-/* hero */
-.hero{position:relative;background:radial-gradient(900px 600px at 82% 8%,rgba(255,230,150,.22) 0%,transparent 60%),linear-gradient(180deg,#070b26 0%,#121a4a 45%,#2a2a6e 80%,#3b3482 100%);color:var(--cream);overflow:hidden;min-height:calc(100vh - 66px);display:flex;flex-direction:column}
-.aurora{position:absolute;inset:-20% -10% auto -10%;height:70%;background:radial-gradient(40% 60% at 20% 45%,rgba(110,170,255,.22),transparent 70%),radial-gradient(35% 50% at 55% 30%,rgba(190,120,255,.16),transparent 70%);filter:blur(30px);animation:aur 14s ease-in-out infinite alternate;pointer-events:none}
-@keyframes aur{to{transform:translateX(6%) translateY(4%) scale(1.08)}}
-#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
-.moon{position:absolute;right:6%;top:5%;width:clamp(150px,20vw,300px);aspect-ratio:1;border-radius:50%;z-index:0;background:radial-gradient(circle at 34% 30%,#fffbe8 0%,#fff0b8 40%,#f3d77a 75%,#d9b555 100%);box-shadow:0 0 60px 18px rgba(255,236,160,.35),0 0 160px 60px rgba(255,220,120,.15);animation:glow 6s ease-in-out infinite}
-.moon i{position:absolute;border-radius:50%;background:rgba(190,150,60,.28);box-shadow:inset 3px 3px 0 rgba(150,110,30,.25)}
-.moon i:nth-child(1){width:22%;height:22%;left:22%;top:52%}.moon i:nth-child(2){width:14%;height:14%;left:60%;top:28%}.moon i:nth-child(3){width:10%;height:10%;left:66%;top:62%}.moon i:nth-child(4){width:8%;height:8%;left:38%;top:22%}
-@keyframes glow{50%{box-shadow:0 0 80px 26px rgba(255,236,160,.45),0 0 190px 80px rgba(255,220,120,.18)}}
-.trail{position:absolute;inset:0;z-index:1;pointer-events:none;width:100%;height:100%}
-.bigword{position:relative;z-index:1;font-family:"Lilita One";font-size:clamp(4rem,16.5vw,17rem);line-height:.9;text-align:center;margin-top:3vh;white-space:nowrap;color:var(--cream);text-shadow:0 8px 0 rgba(0,0,0,.18);letter-spacing:2px;user-select:none}
-.bigword span{display:inline-block;animation:bob 3.2s ease-in-out infinite}
-.bigword span:nth-child(2n){animation-delay:.4s}
-@keyframes bob{50%{transform:translateY(-8px)}}
-.herogrid{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr 1fr;align-items:end;gap:10px;margin-top:-9vw;flex:1}
-.herotxt{padding-bottom:16vh}
-.herotxt .tag{display:inline-block;background:var(--red);color:#fff;border:2px solid var(--line);border-radius:999px;padding:5px 14px;font-weight:900;font-size:.85rem;margin-bottom:14px;box-shadow:0 3px 0 var(--line)}
-.herotxt h2{font-size:clamp(2rem,4.2vw,3.4rem);line-height:1.05;margin-bottom:22px;text-shadow:0 4px 0 rgba(0,0,0,.2)}
-.herotxt h2 b{color:var(--gold);font-weight:400}
-.cta{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:16px}
-.ca{display:flex;align-items:center;gap:10px;background:var(--cream);color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:7px 8px 7px 16px;max-width:470px;font-size:.85rem;font-weight:700}
-.ca code{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:ui-monospace,Consolas,monospace}
-.ca button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;font-weight:900;cursor:pointer;font-family:Nunito}
-.heroimg{position:relative;align-self:end;justify-self:center;width:min(560px,100%);margin-bottom:-2vh}
-.heroimg img{width:100%;filter:drop-shadow(0 22px 30px rgba(0,0,0,.45));animation:fly 4.5s ease-in-out infinite}
-@keyframes fly{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(14px,-22px) rotate(-2.5deg)}}
-.ground{position:relative;z-index:4;margin-top:-1px;line-height:0}
-.ground svg{width:100%;height:90px;display:block}
-/* countdown */
-.count{background:#fff;padding:10px 0 50px;text-align:center}
-.count h3{font-size:clamp(1.6rem,3vw,2.3rem);margin-bottom:6px}
-.count p{margin:0 0 20px;color:#5b5862;font-weight:700}
-.clock{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
-.clock div{background:var(--cream);border:3px solid var(--line);border-radius:22px;box-shadow:0 5px 0 var(--line);width:118px;padding:14px 0 10px}
-.clock b{display:block;font-family:"Lilita One";font-size:3rem;line-height:1;color:var(--red)}
-.count .tm{display:inline-block;font-weight:900;letter-spacing:3px;font-size:.8rem;background:#121a4a;color:var(--gold);border-radius:999px;padding:5px 14px;margin-bottom:10px}
-.clock span{font-weight:900;font-size:.8rem;letter-spacing:1px;text-transform:uppercase;color:#5b5862}
-/* cards */
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:20px 0 70px}
-.card{position:relative;border-radius:28px;overflow:hidden;min-height:270px;padding:28px 26px;border:2px solid #f1ece2;display:flex;flex-direction:column;justify-content:flex-start}
-.card h3{font-size:1.75rem;margin-bottom:8px;position:relative;z-index:2;max-width:52%;line-height:1.05}
-.card p{margin:0;max-width:50%;color:#4a4752;font-weight:700;position:relative;z-index:2;line-height:1.4}
-.card img{position:absolute;right:-10px;bottom:-14px;width:52%;filter:drop-shadow(0 8px 10px rgba(0,0,0,.18));transition:transform .25s}.card:hover img{transform:rotate(-4deg) scale(1.05)}
-.c1{background:var(--cream)}.c2{background:var(--mint)}.c3{background:#e6e8ff}
-/* pfp */
-.pfp{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;padding:10px 0 80px}
-.stage{position:relative;height:440px}
-.pc{position:absolute;width:250px;height:320px;border:3px solid var(--line);border-radius:26px;box-shadow:0 6px 0 var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden}
-.pc img{width:96%;margin-top:18%}
-.pc:nth-child(1){left:2%;top:60px;transform:rotate(-10deg);background:#ffd7df}
-.pc:nth-child(2){left:28%;top:10px;z-index:2;background:#cfe9ff}
-.pc:nth-child(3){left:54%;top:60px;transform:rotate(9deg);background:#ffe8a6}
-.pc:nth-child(2) img{width:100%}
-.wardrobe{display:grid;grid-template-columns:repeat(7,1fr);gap:12px;padding:0 0 70px}
-.wardrobe button{background:#fff;border:3px solid var(--line);border-radius:22px;box-shadow:0 4px 0 var(--line);padding:8px 6px 6px;cursor:pointer;font-family:Nunito;font-weight:900;font-size:.85rem;transition:transform .15s}
-.wardrobe button:hover{transform:translateY(-4px) rotate(-2deg)}.wardrobe button.on{background:var(--gold)}
-.wardrobe img{width:100%;aspect-ratio:1;object-fit:contain}
-.pfp h2{font-size:clamp(2.2rem,4vw,3.4rem);margin-bottom:14px}
-.pfp .lead{font-size:1.2rem;color:#5b5862;font-weight:700;margin:0 0 20px}
-.maker{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
-#pfpc{width:120px;height:120px;border-radius:50%;border:3px solid var(--line);box-shadow:0 4px 0 var(--line)}
-.sw{display:flex;gap:10px;flex-wrap:wrap}
-.sw button{width:40px;height:40px;border-radius:50%;border:3px solid var(--line);cursor:pointer;box-shadow:0 3px 0 var(--line)}
-.sw button.on{outline:3px solid var(--red);outline-offset:3px}
-/* how */
-.sec{padding:70px 0}
-.sec h2{font-size:clamp(2.2rem,4vw,3.2rem);text-align:center;margin-bottom:8px}
-.sub{text-align:center;color:#5b5862;font-weight:700;margin:0 0 34px}
-.how{background:var(--sky)}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.step{background:#fff;border:3px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 5px 0 var(--line)}
-.step .n{width:42px;height:42px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-family:"Lilita One";font-size:1.4rem;border:2px solid var(--line);margin-bottom:12px}
-.step h3{font-size:1.35rem;margin-bottom:6px}.step p{margin:0;color:#4a4752;font-weight:700;line-height:1.45;font-size:.95rem}
-/* token */
-.tok{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:980px;margin:0 auto}
-.tk{background:var(--cream);border:3px solid var(--line);border-radius:22px;padding:20px;text-align:center;box-shadow:0 5px 0 var(--line)}
-.tk span{display:block;font-weight:900;font-size:.8rem;letter-spacing:1px;color:#6b6772;text-transform:uppercase;margin-bottom:6px}
-.tk b{font-family:"Lilita One";font-weight:400;font-size:1.55rem}
-/* community */
-.join{position:relative;border-radius:34px;overflow:hidden;min-height:380px;margin:20px 0 40px;border:3px solid var(--line);background:radial-gradient(260px 260px at 86% 22%,#fff3c0 0,#f3d77a 38%,rgba(243,215,122,0) 40%),radial-gradient(600px 300px at 80% 20%,rgba(255,230,150,.25),transparent 70%),linear-gradient(160deg,#070b26,#1b2466 60%,#3b3482)}
-.join::after{content:"";position:absolute;right:4%;bottom:-6%;width:min(420px,48%);aspect-ratio:1;background:url(aset/d_rocket.webp) center/contain no-repeat;filter:drop-shadow(0 20px 26px rgba(0,0,0,.4))}
-.join .in{position:relative;padding:60px 56px;color:var(--cream);max-width:560px}
-.join h2{font-size:clamp(2.4rem,4.6vw,3.8rem);line-height:1;margin-bottom:22px}
-footer{padding:10px 0 50px;color:#5b5862;font-size:.88rem;line-height:1.6}
-footer b{color:var(--ink)}
-#mus{position:fixed;left:18px;bottom:18px;z-index:60}
-@media(max-width:900px){.links{display:none}.herogrid{grid-template-columns:1fr;margin-top:-4vw}.herotxt{padding-bottom:0;order:2;text-align:center}.cta{justify-content:center}.ca{margin:0 auto}.heroimg{width:min(420px,88%);order:1}.cards,.pfp,.steps,.tok{grid-template-columns:1fr}.wardrobe{grid-template-columns:repeat(4,1fr)}.moon{right:-8%;top:2%}.tok{grid-template-columns:1fr 1fr}.stage{height:360px;transform:scale(.8);transform-origin:center top}.card p,.card h3{max-width:100%}.card img{position:relative;width:60%;margin:10px auto -40px;right:0;bottom:0}.join .in{padding:40px 26px}.ground svg{height:50px}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}}
-html,body{overflow-x:hidden}.hero{overflow:hidden}
-@media(max-width:900px){.herogrid>*{min-width:0}.heroimg{width:min(320px,78%);margin:0 auto 18px}.herotxt{position:relative;z-index:3}.cta{flex-wrap:wrap}.ca{max-width:100%;flex-wrap:wrap}.ca code{white-space:normal;overflow-wrap:anywhere}}
-@media(max-width:480px){.cta .btn{flex:1 1 100%;justify-content:center}.ca code{font-size:12px}.stage{height:250px;transform:none}.pc{width:150px;height:195px;border-radius:20px}.pc:nth-child(1){left:0;top:40px}.pc:nth-child(2){left:calc(50% - 75px);top:0}.pc:nth-child(3){left:auto;right:0;top:40px}#mus{left:10px;bottom:10px;transform:scale(.85);transform-origin:left bottom}}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:14px 28px;transition:background .3s}
+nav.solid{background:#060d22e6;backdrop-filter:blur(8px)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:900 24px Nunito,sans-serif;letter-spacing:-.02em}
+.brand img{width:38px;height:38px}
+.links{display:flex;gap:30px;font-weight:800;font-size:16px}
+.links a{text-decoration:none;opacity:.92}.links a:hover{opacity:1;color:var(--gold)}
+.right{display:flex;align-items:center;gap:16px}
+.xl{display:flex;width:22px;height:22px}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:900 17px Nunito,sans-serif;border-radius:999px;padding:12px 26px;text-decoration:none;border:0;cursor:pointer;transition:transform .15s,filter .15s;white-space:nowrap}
+.pill:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.gold{background:linear-gradient(var(--gold),var(--gold2));color:#2a1600;box-shadow:0 6px 24px #ffb21a55}
+.ghost{background:#0a1230aa;color:var(--snow);border:1.5px solid #ffffff40;backdrop-filter:blur(6px)}
+.pill[aria-disabled=true]{opacity:.55;cursor:default;transform:none}
+.sm{padding:9px 20px;font-size:15px}
+
+/* stage */
+#ride{position:relative;height:720vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#071233}
+.scene{position:absolute;left:0;top:0;will-change:transform}
+.scene>img.bg{position:absolute;inset:0;width:100%;height:100%}
+.scene:before{content:"";position:absolute;left:0;right:0;top:-2px;height:30%;z-index:1;background:linear-gradient(#071233,#07123300);opacity:var(--fade,0)}
+.sky{position:absolute;inset:0;background:radial-gradient(1.4px 1.4px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 72% 12%,#fffb,transparent),radial-gradient(1.6px 1.6px at 40% 66%,#fff9,transparent),radial-gradient(1px 1px at 88% 52%,#fffc,transparent),radial-gradient(1px 1px at 25% 84%,#fff8,transparent),radial-gradient(1.2px 1.2px at 58% 38%,#fffa,transparent),radial-gradient(ellipse at 50% 20%,#14245a 0,#071233 55%,#030716 100%);background-size:420px 420px,420px 420px,420px 420px,420px 420px,420px 420px,420px 420px,100% 100%;opacity:0;will-change:opacity}
+.rocket{position:absolute;left:41.8%;width:8.2%;bottom:39.6%;will-change:transform;z-index:2}
+.rocket img{width:100%;filter:drop-shadow(0 6px 18px #0008)}
+.flame{position:absolute;left:50%;top:96%;width:46%;height:70%;transform:translateX(-50%) scaleY(var(--fs,0));transform-origin:top;border-radius:50% 50% 50% 50%/30% 30% 70% 70%;
+ background:radial-gradient(ellipse at 50% 18%,#fff 0,#fff6c4 18%,#ffcf3f 38%,#ff7a1a 62%,#e3262f00 78%);filter:blur(1.5px);opacity:0;animation:flick .09s infinite alternate}
+@keyframes flick{to{transform:translateX(-50%) scaleY(calc(var(--fs,0)*.9)) scaleX(.84)}}
+.smoke{position:absolute;left:46%;bottom:37%;width:30%;height:10%;transform:translateX(-50%);pointer-events:none;z-index:3}
+.smoke i{position:absolute;bottom:0;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff,#eef2fa 50%,#cfd8ea 70%,#cfd8ea00 80%);filter:blur(5px);opacity:0;transform:scale(.2);will-change:transform,opacity}
+.dogge{position:absolute;right:-1vw;bottom:0;height:86vh;z-index:6;pointer-events:none;will-change:transform}
+.dogge img{position:absolute;right:0;bottom:0;height:100%;width:auto;max-width:none;transition:opacity .35s;filter:drop-shadow(0 20px 40px #000a)}
+.dogge .b{opacity:0;transform:scaleX(-1)}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,#030716d0 0,#03071680 30%,#0000 55%),linear-gradient(0deg,#030716cc 0,#0000 35%);z-index:4;pointer-events:none}
+#snow{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
+
+.copy{position:absolute;left:0;right:0;bottom:9vh;z-index:7}
+.copy .wrap{max-width:none;padding:0}
+.panel{position:absolute;left:4.2vw;bottom:0;max-width:640px;opacity:0;transform:translateY(30px);transition:opacity .45s,transform .45s;pointer-events:none}
+.panel.on{opacity:1;transform:none;pointer-events:auto}
+h1,.h2{font:900 clamp(40px,5.6vw,84px)/1.02 Nunito,sans-serif;letter-spacing:-.035em;text-shadow:0 4px 30px #000a}
+h1 em,.h2 em{font-style:normal;color:var(--gold)}
+.lead{margin-top:18px;font-size:clamp(17px,1.5vw,21px);line-height:1.45;font-weight:600;color:#e7ecf8;max-width:460px;text-shadow:0 2px 12px #000c}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.cabox{margin-top:16px;display:inline-flex;align-items:center;gap:10px;max-width:100%;background:#060d22cc;border:1px solid #ffffff26;border-radius:10px;padding:10px 12px 10px 14px;font:600 14px ui-monospace,Menlo,Consolas,monospace;backdrop-filter:blur(6px)}
+.cabox b{color:var(--gold);font-family:Nunito;font-weight:900}
+.cabox span{word-break:break-all}
+.cabox button{font:800 12px Nunito;letter-spacing:.06em;background:#ffffff1c;color:#fff;border:0;border-radius:6px;padding:7px 10px;cursor:pointer}
+.cabox button:disabled{opacity:.4;cursor:default}
+
+.big{position:absolute;left:4.2vw;top:11vh;z-index:7;font:400 clamp(150px,23vw,330px)/.9 'Lilita One',sans-serif;color:#fff;letter-spacing:.01em;
+ text-shadow:0 1px 0 #f2d7d9,0 2px 0 #e9bcc0,0 3px 0 #e3262f,0 5px 0 #cf1f28,0 7px 0 #b91a22,0 9px 0 #a3161d,0 11px 0 #8c1218,0 14px 22px #000a,0 0 60px #ffcf3f88,0 0 120px #ffb21a44;
+ opacity:0;transform:scale(.6) rotate(-4deg);transition:opacity .3s,transform .45s cubic-bezier(.2,1.6,.4,1);pointer-events:none}
+.big.on{opacity:1;transform:none}
+.stamp{display:inline-block;font:400 clamp(44px,6vw,86px)/1 'Lilita One',sans-serif;color:var(--gold);border:6px solid var(--gold);border-radius:14px;padding:6px 22px 2px;transform:rotate(-6deg);
+ box-shadow:0 0 30px #ffcf3f55,inset 0 0 18px #ffcf3f44;text-shadow:0 0 18px #ffcf3f88;margin-bottom:22px;background:#060d2288}
+.hint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:8;font-weight:800;font-size:12px;letter-spacing:.3em;opacity:.75;animation:bob 1.6s infinite}
+@keyframes bob{50%{transform:translate(-50%,6px)}}
+
+/* sections */
+section{position:relative;padding:130px 0}
+.space{background:radial-gradient(1200px 600px at 70% 10%,#132a66 0,transparent 60%),radial-gradient(900px 500px at 10% 80%,#3a0d1a66 0,transparent 60%),#050b1d}
+.stars{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1.4px 1.4px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 72% 12%,#fffb,transparent),radial-gradient(1.6px 1.6px at 40% 66%,#fff9,transparent),radial-gradient(1px 1px at 88% 52%,#fffc,transparent),radial-gradient(1px 1px at 25% 84%,#fff8,transparent),radial-gradient(1.2px 1.2px at 58% 38%,#fffa,transparent);background-size:480px 480px;opacity:.8}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:46px}
+.head p{max-width:380px;color:var(--dim);font-size:18px;font-weight:600;line-height:1.5}
+.gal{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}
+.card{position:relative;cursor:pointer;text-align:left;background:none;border:0;color:inherit;font:inherit}
+.card .ph{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/3;background:#0b1430;box-shadow:0 20px 50px #0008}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.card:hover img{transform:scale(1.04)}
+.card h3{margin-top:14px;font:800 21px Nunito,sans-serif}
+.card .ok{position:absolute;left:50%;top:50%;font:400 clamp(30px,4vw,54px)/1 'Lilita One';color:var(--gold);border:5px solid var(--gold);border-radius:12px;padding:6px 16px 0;background:#060d22bb;
+ transform:translate(-50%,-50%) rotate(-8deg) scale(2.4);opacity:0;transition:transform .35s cubic-bezier(.2,1.6,.4,1),opacity .2s;text-shadow:0 0 14px #ffcf3f88}
+.card.done .ok{transform:translate(-50%,-50%) rotate(-8deg) scale(1);opacity:1}
+
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}
+.list{background:#0b1430e6;border:1px solid #ffffff1c;border-radius:20px;padding:26px 28px;box-shadow:0 30px 60px #0009}
+.list .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.list .top b{font:900 24px Nunito}
+.list .top span{font:400 30px 'Lilita One';color:var(--gold)}
+.list .row{display:flex;justify-content:space-between;gap:20px;padding:15px 0;border-top:1px solid #ffffff14;font-weight:700;color:var(--dim)}
+.list .row b{color:#fff}
+.clock{display:flex;gap:12px;margin-top:22px}
+.clock div{flex:1;background:#060d22;border:1px solid #ffffff1c;border-radius:14px;padding:14px 6px;text-align:center}
+.clock b{display:block;font:400 clamp(30px,4vw,46px)/1 'Lilita One';color:#fff}
+.clock small{font-size:11px;letter-spacing:.2em;color:var(--dim);font-weight:800}
+
+/* pfp maker */
+.pfpbox{display:grid;grid-template-columns:420px 1fr;gap:40px;align-items:start}
+#pfpc{width:100%;aspect-ratio:1;border-radius:22px;box-shadow:0 30px 60px #0009;background:#0b1430}
+.ward{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
+.ward button{background:#0b1430;border:2px solid #ffffff1a;border-radius:14px;padding:8px 6px 10px;color:#fff;font:800 13px Nunito;cursor:pointer}
+.ward button img{width:100%;aspect-ratio:1;object-fit:contain}
+.ward button.on{border-color:var(--gold)}
+.sw{display:flex;gap:10px;margin:22px 0}
+.sw button{width:38px;height:38px;border-radius:50%;border:3px solid #ffffff30;cursor:pointer}
+.sw button.on{border-color:var(--gold)}
+
+/* finale */
+.finale{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;padding:120px 0 90px}
+.finale .fbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:43% 50%;filter:sepia(.25) saturate(1.25) hue-rotate(-12deg) brightness(.85)}
+.finale:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#060d22ee 0,#060d22aa 38%,#0000 62%),radial-gradient(ellipse at 50% 100%,#ff8a1a44,transparent 60%)}
+.finale .wrap{position:relative;z-index:2;width:100%}
+.finale .dc{position:absolute;right:2vw;bottom:0;height:88vh;max-height:880px;z-index:2;filter:drop-shadow(0 20px 40px #000a)}
+.info{margin-top:26px;max-width:400px;background:#060d22d9;border:1px solid #ffffff1f;border-radius:14px;padding:6px 18px;backdrop-filter:blur(6px)}
+.info div{display:flex;justify-content:space-between;padding:13px 0;font-weight:700;color:var(--dim)}
+.info div+div{border-top:1px solid #ffffff14}
+.info b{color:#fff}
+footer{background:#040917;padding:34px 0;font-size:14px;color:#8d99b8;line-height:1.6}
+footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:center}
+footer p{max-width:720px}
+footer .fl{display:flex;gap:18px;font-weight:800}
+footer button{background:none;border:0;color:#c7d0e6;font:800 14px Nunito;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+
+.fab{position:fixed;right:20px;bottom:20px;z-index:60;padding:14px 22px;font-size:17px;box-shadow:0 10px 30px #000a,0 6px 24px #ffb21a66;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.ws{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:34px}
+.wcard{display:flex;flex-direction:column;text-decoration:none;border-radius:20px;overflow:hidden;background:linear-gradient(#0e1a40,#0a1330);border:1px solid #ffffff1f;box-shadow:0 24px 60px #0008;transition:transform .2s,border-color .2s}
+.wcard:hover{transform:translateY(-4px);border-color:#ffcf3f88}
+.wcard img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.wcard div{padding:18px 20px 22px}
+.wcard span{font:900 11px Nunito;letter-spacing:.16em;color:var(--gold)}
+.wcard b{display:block;font:900 24px Nunito;margin:4px 0 6px}
+.wcard p{color:var(--dim);font-size:15px;line-height:1.45}
+.wcard i{display:inline-block;margin-top:12px;font:900 15px Nunito;font-style:normal;color:var(--gold)}
+@media(max-width:900px){
+ .ws{grid-template-columns:1fr}
+ .links{display:none}nav{padding:12px 16px}.brand{font-size:20px}.brand img{width:32px;height:32px}
+ .wrap{padding:0 18px}
+ .dogge{height:42vh;right:-16vw}
+ .copy{bottom:auto;top:80px}
+ .panel{max-width:none;left:18px;right:18px;top:0;bottom:auto}
+ .panel .cta{flex-wrap:wrap}
+ .cabox{max-width:100%}
+ h1,.h2{font-size:clamp(34px,10vw,52px)}
+ .lead{font-size:16px;max-width:92vw}
+ .shade{background:linear-gradient(180deg,#030716e6 0,#03071699 38%,#0000 60%),linear-gradient(0deg,#030716aa 0,#0000 30%)}
+ .big{top:auto;bottom:34vh;left:18px;font-size:clamp(120px,38vw,210px)}
+ .gal,.split,.pfpbox{grid-template-columns:1fr}
+ section{padding:90px 0}
+ .finale{align-items:flex-start;padding-top:110px}
+ .finale .dc{height:46vh;right:-8vw}
+ .finale:before{background:linear-gradient(180deg,#060d22f0 0,#060d22b0 55%,#0000 80%)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header><div class="wrap nav">
-   <a class="brand" href="#top"><img src="aset/paw.svg" alt="">Dogge's Christmas</a>
-  <nav class="links"><a href="#about">About</a><a href="#pfp">Dogges</a><a href="#how">How to buy</a><a href="#token">Token</a></nav>
-  <a class="btn red sm buy" href="#how" aria-disabled="true">🎁 Buy $DOGGMAS</a>
-</div></header>
+<nav id="nav">
+ <a class="brand" href="#top"><img src="aset/paw.svg" alt="">Dogge</a>
+ <div class="links"><a href="#approved">Approved</a><a href="#list">Santa's list</a><a href="#workshop">Workshop</a><a href="#pfp">Make a PFP</a><a href="#token">Token</a></div>
+ <div class="right">
+  <a class="xl" href="https://x.com/DoggMasCoin" target="_blank" rel="noopener" aria-label="Dogge on X"><svg viewBox="0 0 24 24" fill="#fff"><path d="M18.9 2H22l-7.6 8.7L23 22h-6.8l-5.3-6.9L4.8 22H1.7l8.1-9.3L1 2h6.9l4.8 6.4L18.9 2Zm-1.2 18h1.9L6.4 3.9H4.4L17.7 20Z"/></svg></a>
+  <a class="pill gold sm buy" href="#token" aria-disabled="true">Buy</a>
+ </div>
+</nav>
 
-<section class="hero" id="top">
-  <div class="aurora"></div>
-  <div class="moon" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-  <svg class="trail" viewBox="0 0 1440 800" preserveAspectRatio="none" aria-hidden="true"><path d="M180 760 C 520 640 760 520 1000 330 S 1180 160 1240 120" fill="none" stroke="rgba(255,236,160,.45)" stroke-width="3" stroke-dasharray="4 14" stroke-linecap="round"/></svg>
+<div id="ride">
+ <div class="stage" id="top">
+  <div class="sky" id="sky"></div>
+  <div class="scene" id="scene">
+   <img class="bg" src="aset3d/bg.webp" alt="A snowy Christmas night with a full moon and a launch tower covered in fairy lights">
+   <div class="rocket" id="rocket"><div class="flame" id="flame"></div><img src="aset3d/rocket.webp" alt="Dogge's candy-cane rocket"></div>
+   <div class="smoke" id="smoke"></div>
+  </div>
+  <div class="shade"></div>
   <canvas id="snow"></canvas>
-  <div class="bigword wrap" aria-hidden="true"><span>D</span><span>O</span><span>G</span><span>G</span><span>M</span><span>A</span><span>S</span></div>
-  <div class="wrap herogrid">
-    <div class="herotxt">
-      <span class="tag">🚀 Liftoff on Christmas Eve</span>
-      <h2>Good boy.<br><b>Next stop: the moon.</b></h2>
-      <div class="cta">
-        <a class="btn gold buy" href="#how" aria-disabled="true">🚀 Buy $DOGGMAS</a>
-        <a class="btn cream" href="https://x.com/DoggMasCoin" target="_blank" rel="noopener">Follow on X</a>
-      </div>
-      <div class="ca"><span>CA</span><code id="ca">Coming Dec 24 · only from @DoggMasCoin</code><button id="cp" disabled>Copy</button></div>
-    </div>
-    <div class="heroimg"><img src="aset/d_rocket.webp" alt="Dogge in a Santa outfit riding a rocket to the moon"></div>
-  </div>
-  <div class="ground"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0 40 C 180 5 330 70 520 38 S 880 0 1060 36 S 1320 70 1440 30 L1440 90 L0 90Z" fill="#fff"/></svg></div>
-</section>
+  <div class="dogge" id="dogge"><img class="a" src="aset3d/dogge-a.webp" alt="Dogge, a shiba in a Santa hat and sunglasses"><img class="b" src="aset3d/dogge-b.webp" alt=""></div>
 
-<section class="count"><div class="wrap">
-  <span class="tm">T-MINUS</span>
-  <h3 id="ctitle">Dogge is fueled up and ready for the moon 🌕</h3>
-  <p id="csub">Dec 24, 2026 · 14:00 UTC<span id="loc"></span></p>
-  <div class="clock" id="clock"><div><b id="d">0</b><span>days</span></div><div><b id="h">0</b><span>hours</span></div><div><b id="m">0</b><span>mins</span></div><div><b id="s">0</b><span>secs</span></div></div>
-</div></section>
+  <div class="big" id="n3">3</div><div class="big" id="n2">2</div><div class="big" id="n1">1</div><div class="big" id="ngo">GO!</div>
 
-<section class="wrap cards" id="about">
-  <div class="card c1"><h3>A simple idea</h3><p>A good boy in a Santa suit, launching on Christmas Eve.</p><img src="aset/d_santa.webp" alt=""></div>
-  <div class="card c2"><h3>A real family</h3><p>Meme makers and good boys, all cozy under one tree.</p><img src="aset/d_cozy.webp" alt=""></div>
-  <div class="card c3"><h3>Moon mission</h3><p>Helmet on, Santa hat on. Dogge is suited up for space.</p><img src="aset/d_astro.webp" alt=""></div>
-</section>
-
-<section class="wrap pfp" id="pfp">
-  <div class="stage"><div class="pc"><img src="aset/d_reindeer.webp" alt=""></div><div class="pc"><img src="aset/d_astro.webp" alt=""></div><div class="pc"><img src="aset/d_elf.webp" alt=""></div></div>
-  <div>
-    <h2>Which Dogge are you?</h2>
-    <p class="lead">Pick your Dogge and a colour, then wear it on X for the holidays.</p>
-    <div class="maker"><canvas id="pfpc" width="1000" height="1000"></canvas>
-      <div class="sw" id="sw"></div></div>
-    <div class="cta"><button class="btn gold" id="dl">⬇ Download PFP</button><a class="btn cream" href="aset/banner.jpg" download="dogge-christmas-banner.jpg">Banner</a></div>
-  </div>
-</section>
-<div class="wrap wardrobe" id="ward"></div>
-
-<section class="sec how" id="how"><div class="wrap">
-  <h2>How to buy $DOGGMAS</h2>
-  <p class="sub">Four steps. Takes a couple of minutes.</p>
-  <div class="steps">
-    <div class="step"><div class="n">1</div><h3>Get a wallet</h3><p>Use a wallet that supports the chain announced at launch.</p></div>
-    <div class="step"><div class="n">2</div><h3>Fund it</h3><p>Add the network's native coin to pay for your swap and fees.</p></div>
-    <div class="step"><div class="n">3</div><h3>Verify the CA</h3><p>Copy the contract address only from this website or @DoggMasCoin. Never from replies or DMs.</p></div>
-    <div class="step"><div class="n">4</div><h3>Swap</h3><p>Paste the official CA into the exchange, set your amount and confirm.</p></div>
-  </div>
-</div></section>
-
-<section class="sec" id="token"><div class="wrap">
-  <h2>$DOGGMAS at a glance</h2>
-  <p class="sub">Details go live at launch.</p>
-  <div class="tok">
-    <div class="tk"><span>Name</span><b>Dogge's Christmas</b></div>
-    <div class="tk"><span>Ticker</span><b>$DOGGMAS</b></div>
-    <div class="tk"><span>Chain</span><b>To be announced</b></div>
-    <div class="tk"><span>Launch</span><b>Dec 24 · 14:00 UTC</b></div>
-  </div>
-</div></section>
-
-<div class="wrap">
-  <section class="join"><div class="in"><h2>Join the crew. Next stop: the moon.</h2><a class="btn cream" href="https://x.com/DoggMasCoin" target="_blank" rel="noopener">Join on X ↗</a></div></section>
-  <footer>
-    <p><b>$DOGGMAS</b> is a community meme coin created for fun and the holidays. It has no intrinsic value and no promise of financial return. Dogge's Christmas is not affiliated with Dogecoin or any other project.</p>
-    <p>Crypto assets are highly volatile and you can lose everything you put in. Nothing on this page is financial advice. Do your own research, only use money you can afford to lose, and always verify the contract address on this site or the official X account. Fake tokens and scams are common.</p>
-    <p>© 2026 Dogge's Christmas</p>
-  </footer>
+  <div class="copy"><div class="wrap" style="position:relative">
+   <div class="panel on" data-a="0" data-b=".12">
+    <h1>Good boy.<br><em>Bad at waiting.</em></h1>
+    <p class="lead">He sleeps next to the launch pad, so he thinks he's a rocket scientist. Lifting off soon.</p>
+    <div class="cta"><a class="pill gold" href="catch.html">🎮 Play: Catch the Dogge</a><a class="pill ghost buy" href="#token" aria-disabled="true">Buy $DOGGMAS</a><a class="pill ghost" href="https://x.com/DoggMasCoin" target="_blank" rel="noopener">Follow him on X</a></div>
+    <div class="cabox"><b>CA</b><span class="ca">Drops at launch · only here &amp; on @DoggMasCoin</span><button class="cp" disabled>COPY</button></div>
+   </div>
+   <div class="panel" data-a=".13" data-b=".27"><div class="h2">They let him do<br>the countdown.</div></div>
+   <div class="panel" data-a=".27" data-b=".41"><div class="h2">He knows exactly<br><em>what he's doing.</em></div></div>
+   <div class="panel" data-a=".41" data-b=".55"><div class="h2">He has no idea<br>what he's doing.</div></div>
+   <div class="panel" data-a=".55" data-b=".72"><div class="h2">Too late.<br><em>Liftoff.</em></div></div>
+   <div class="panel" data-a=".74" data-b="1.1"><div class="stamp">GOOD BOY.</div><div class="h2">Told you he'd<br>go up.</div></div>
+  </div></div>
+  <div class="hint" id="hint">SCROLL</div>
+ </div>
 </div>
 
-<button class="btn cream sm" id="mus" aria-pressed="false">🔔 Music: off</button>
-<audio id="bgm" loop preload="none" src="aset/music.m4a"></audio>
+<section class="space" id="approved"><div class="stars"></div><div class="wrap" style="position:relative">
+ <div class="head"><div class="h2">Approved by him.<br><em>All of it.</em></div><p>Tap a photo and Dogge will inspect it. So far, everything has passed.</p></div>
+ <div class="gal">
+  <button class="card"><div class="ph"><img src="aset3d/g1.webp" alt="" loading="lazy"><span class="ok">GOOD BOY ✓</span></div><h3>The rocket is wrapped correctly.</h3></button>
+  <button class="card"><div class="ph"><img src="aset3d/g2.webp" alt="" loading="lazy"><span class="ok">GOOD BOY ✓</span></div><h3>He read the whole naughty list. He is not on it.</h3></button>
+  <button class="card"><div class="ph"><img src="aset3d/g3.webp" alt="" loading="lazy"><span class="ok">GOOD BOY ✓</span></div><h3>Mission control. Snacks included.</h3></button>
+  <button class="card"><div class="ph"><img src="aset3d/g4.webp" alt="" loading="lazy"><span class="ok">GOOD BOY ✓</span></div><h3>The recovery team. Fully reindeer.</h3></button>
+ </div>
+</div></section>
 
+<section class="space" id="list" style="padding-top:40px"><div class="stars"></div><div class="wrap split" style="position:relative">
+ <div>
+  <div class="h2">He made a list.<br><em>He checked it twice.</em></div>
+  <p class="lead" style="color:var(--dim);text-shadow:none">No roadmap, no promises. Just one good boy, one rocket and one very big night. He won't say when. Follow @DoggMasCoin so you don't miss it.</p>
+  <div class="cta"><a class="pill gold" href="https://x.com/DoggMasCoin" target="_blank" rel="noopener">Follow @DoggMasCoin</a></div>
+  <p class="lead" id="loc" style="color:var(--dim);text-shadow:none;font-size:15px;margin-top:12px"></p>
+ </div>
+ <div class="list">
+  <div class="top"><b>Dogge's list</b><span id="state">SOON</span></div>
+  <div class="row">Ticker<b>$DOGGMAS</b></div>
+  <div class="row">Liftoff<b>Soon</b></div>
+  <div class="row">Presale<b>None</b></div>
+  <div class="row">Official links<b>dogge.site · @DoggMasCoin</b></div>
+  <div class="row">Good boy<b>Yes</b></div>
+ </div>
+</div></section>
+
+<section class="space" id="workshop" style="padding-top:40px"><div class="stars"></div><div class="wrap" style="position:relative">
+ <div class="head"><div class="h2">Dogge's workshop.<br><em>Three toys, all free.</em></div><p>Things to do while he fuels the rocket. No wallet connection, nothing to sign, ever.</p></div>
+ <div class="ws">
+  <a class="wcard" href="catch.html"><img src="aset3d/w-catch.webp" alt="Dogge's rocket caught by the tower arms" loading="lazy"><div><span>GAME</span><b>Catch the Dogge</b><p>His rocket is coming home. Slide the tower arms and catch it before it hits the snow. Share your score.</p><i>Play →</i></div></a>
+  <a class="wcard" href="tracker.html"><img src="aset3d/w-tracker.webp" alt="Dogge flying his rocket over the world at night" loading="lazy"><div><span>CHRISTMAS EVE</span><b>Flight tracker</b><p>Follow his candy-cane rocket around the world as midnight moves city to city. Ask him to stop by yours.</p><i>Track him →</i></div></a>
+  <a class="wcard" href="nice.html"><img src="aset3d/g2.webp" alt="Dogge reading the naughty or nice list" loading="lazy"><div><span>READ-ONLY</span><b>Naughty or Nice?</b><p>Paste a Robinhood Chain wallet. Dogge reads the public chain, checks it twice and gives his verdict.</p><i>Check the list →</i></div></a>
+ </div>
+</div></section>
+
+<section class="space" id="pfp" style="padding-top:40px"><div class="stars"></div><div class="wrap" style="position:relative">
+ <div class="head"><div class="h2">Get your own<br><em>Dogge PFP.</em></div><p>Pick an outfit, pick a colour, download. Free, forever, no wallet needed.</p></div>
+ <div class="pfpbox">
+  <div><canvas id="pfpc" width="1000" height="1000"></canvas><div class="sw" id="sw"></div><button class="pill gold" id="dl">Download PNG</button></div>
+  <div class="ward" id="ward"></div>
+ </div>
+</div></section>
+
+<section class="finale" id="token">
+ <img class="fbg" src="aset3d/bg.webp" alt="" loading="lazy">
+ <img class="dc" src="aset3d/dogge-c.webp" alt="Dogge with his arms crossed" loading="lazy">
+ <div class="wrap">
+  <div class="h2">The rocket left for the moon.<br><em>He says he'll be back for dinner.</em></div>
+  <p class="lead">One coin, one good boy. If someone offers it to you anywhere else, it isn't him.</p>
+  <div class="info"><div>Ticker<b>$DOGGMAS</b></div><div>Liftoff<b>Soon</b></div><div>Status<b id="status">On the pad</b></div></div>
+  <div class="cabox"><b>CA</b><span class="ca">Drops at launch · only here &amp; on @DoggMasCoin</span><button class="cp" disabled>COPY</button></div>
+  <div class="cta"><a class="pill gold buy" href="#token" aria-disabled="true">Buy</a><a class="pill ghost" href="https://x.com/DoggMasCoin" target="_blank" rel="noopener">Follow him on X</a></div>
+ </div>
+</section>
+
+<a class="fab pill gold" href="catch.html" aria-label="Play Catch the Dogge">🎮 Play</a>
+<footer><div class="wrap">
+ <p>Dogge's Christmas is a meme coin made for fun. It is not affiliated with Dogecoin or any company. Nothing here is investment advice: meme coins have no promised value and you can lose everything you put in.</p>
+ <div class="fl"><a href="https://x.com/DoggMasCoin" target="_blank" rel="noopener">@DoggMasCoin on X</a><button id="mus" aria-pressed="false">🔔 Music: off</button><button id="pm">Pause motion</button></div>
+</div></footer>
+<audio id="bgm" src="aset/music.m4a" loop preload="none"></audio>
+
+<script src="aset3d/config.js"></script>
 <script>
-/* ===== settings: paste the contract address and buy link here at launch ===== */
-const CA = "";                 // e.g. "0x1234..."
-const BUY_URL = "";            // e.g. DEX / launchpad link
-const LAUNCH = Date.UTC(2026, 11, 24, 14, 0, 0);
+/* ===== settings live in aset3d/config.js (CA + buy link, shared by every page) ===== */
+const CA = (window.DOGGE && DOGGE.CA) || "";          // set in aset3d/config.js
+const BUY_URL = (window.DOGGE && DOGGE.BUY_URL) || "";
 
-const $ = s => document.querySelector(s);
-// CA + buy buttons
-if (CA) { $('#ca').textContent = CA; $('#cp').disabled = false; }
-$('#cp').onclick = () => { navigator.clipboard.writeText(CA).then(() => { $('#cp').textContent = 'Copied!'; setTimeout(() => $('#cp').textContent = 'Copy', 1500) }) };
-document.querySelectorAll('.buy').forEach(b => { if (BUY_URL) { b.href = BUY_URL; b.target = '_blank'; b.rel = 'noopener'; b.removeAttribute('aria-disabled') } });
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+if (CA) { $$('.ca').forEach(e => e.textContent = CA); $$('.cp').forEach(b => b.disabled = false) }
+$$('.cp').forEach(b => b.onclick = () => navigator.clipboard.writeText(CA).then(() => { b.textContent = 'COPIED'; setTimeout(() => b.textContent = 'COPY', 1400) }));
+$$('.buy').forEach(b => { if (BUY_URL) { b.href = BUY_URL; b.target = '_blank'; b.rel = 'noopener'; b.removeAttribute('aria-disabled') } });
 
-// countdown
-function tick() {
-  const ms = LAUNCH - Date.now();
-  if (ms <= 0) { $('#ctitle').textContent = 'Liftoff! Dogge is on the way to the moon 🚀'; $('#csub').textContent = 'Always verify the CA on this site or @DoggMasCoin.'; $('#clock').style.display = 'none'; return }
-  const s = Math.floor(ms / 1000);
-  $('#d').textContent = Math.floor(s / 86400); $('#h').textContent = Math.floor(s % 86400 / 3600);
-  $('#m').textContent = Math.floor(s % 3600 / 60); $('#s').textContent = s % 60;
-  setTimeout(tick, 1000 - Date.now() % 1000);
+const nav = $('#nav'); addEventListener('scroll', () => nav.classList.toggle('solid', scrollY > 40), { passive: true });
+
+/* status: goes LIVE once the CA is filled in */
+if (CA) { $('#state').textContent = 'LIVE'; $('#status').textContent = 'Live'; $('#loc').textContent = 'He is live. Always check the CA on this site or @DoggMasCoin.' }
+
+/* scene: cover the stage, keep the launch pad in view */
+const scene = $('#scene'), BW = 1672, BH = 941;
+let SW = 0, SH = 0, OX = 0, OY = 0;
+function fit() {
+  const vw = innerWidth, vh = innerHeight, k = Math.max(vw / BW, vh / BH);
+  SW = BW * k; SH = BH * k;
+  OX = Math.min(0, Math.max(vw - SW, vw * (vw < 900 ? .5 : .46) - SW * .45)); OY = (vh - SH) / 2;
+  scene.style.width = SW + 'px'; scene.style.height = SH + 'px';
 }
-tick();
-try { $('#loc').textContent = ' · your time: ' + new Date(LAUNCH).toLocaleString(undefined, { weekday: 'short', hour: '2-digit', minute: '2-digit' }) } catch (e) {}
+fit(); addEventListener('resize', () => { fit(); frame() });
 
-// snow
+/* smoke puffs */
+const smoke = $('#smoke'), P = [];
+for (let i = 0; i < 26; i++) { const e = document.createElement('i'); const s = 9 + Math.random() * 13; e.style.width = e.style.height = s + '%'; e.style.left = (50 + (Math.random() - .5) * 90 - s / 2) + '%'; e.style.aspectRatio = '1'; e.style.height = 'auto'; smoke.appendChild(e); P.push({ e, d: Math.random() * .08, dx: (Math.random() - .5) * 2 }) }
+
+const ride = $('#ride'), rocket = $('#rocket'), flame = $('#flame'), dog = $('#dogge'), sky = $('#sky'), hint = $('#hint');
+const nums = [['#n3', .13, .27], ['#n2', .27, .41], ['#n1', .41, .55], ['#ngo', .55, .72]].map(([s, a, b]) => [$(s), a, b]);
+const panels = $$('.panel');
+const ease = t => t < 0 ? 0 : t > 1 ? 1 : t * t * (3 - 2 * t);
+let still = false;
+function frame() {
+  const r = ride.getBoundingClientRect(), span = ride.offsetHeight - innerHeight;
+  const p = still ? 0 : Math.min(1, Math.max(0, -r.top / span));
+  panels.forEach(el => el.classList.toggle('on', p >= +el.dataset.a && p < +el.dataset.b));
+  nums.forEach(([el, a, b]) => el.classList.toggle('on', p >= a && p < b));
+  hint.style.opacity = p < .03 ? .75 : 0;
+  // ignition from "1", liftoff from "GO"
+  const ign = ease((p - .44) / .12), up = Math.max(0, (p - .57) / .43);
+  flame.style.opacity = ign; flame.style.setProperty('--fs', (.6 + ign * .8 + up * 1.4).toFixed(2));
+  const lift = Math.pow(up, 1.7) * innerHeight * 2.3;
+  rocket.style.transform = `translate(${Math.sin(p * 400) * ign * (1 - up) * 1.5}px,${-lift}px)`;
+  P.forEach(o => { const t = ease((p - .47 - o.d) / .16); const g = ease((p - .62) / .2); o.e.style.opacity = (t * (1 - g * .7)).toFixed(2); o.e.style.transform = `translate(${o.dx * t * 140}%,${-t * 20 - g * 40}%) scale(${.2 + t * .9 + g * .6})` });
+  // camera tilts up as the rocket leaves
+  const pan = ease((p - .6) / .35);
+  scene.style.transform = `translate(${OX}px,${OY + pan * innerHeight * .9}px)`;
+  sky.style.opacity = pan; scene.style.setProperty('--fade', Math.min(1, pan * 3).toFixed(2));
+  // Dogge looks up at "GO", then ducks out of frame
+  dog.querySelector('.a').style.opacity = p < .56 ? 1 : 0; dog.querySelector('.b').style.opacity = p < .56 ? 0 : 1;
+  dog.style.transform = `translateY(${ease((p - .8) / .2) * 60}vh)`;
+}
+let raf = 0; addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; frame() }) }, { passive: true });
+frame();
+
+/* snow + twinkles */
 (() => {
-  const c = $('#snow'), x = c.getContext('2d'); let W, H, F = [];
-  const fit = () => { W = c.width = c.offsetWidth * devicePixelRatio; H = c.height = c.offsetHeight * devicePixelRatio };
-  fit(); addEventListener('resize', fit);
-  const n = Math.min(160, Math.floor(innerWidth / 8));
-  for (let i = 0; i < n; i++) F.push({ x: Math.random(), y: Math.random(), r: .8 + Math.random() * 2.6, v: .0006 + Math.random() * .0016, p: Math.random() * 6.28 });
-  const S = []; for (let i = 0; i < 140; i++) S.push({ x: Math.random(), y: Math.random() * .75, r: 1 + Math.random() * 1.8, s: .6 + Math.random() * 2, p: Math.random() * 6 });
+  const c = $('#snow'), x = c.getContext('2d'); let W, H; const F = [];
+  const sz = () => { W = c.width = c.offsetWidth * devicePixelRatio; H = c.height = c.offsetHeight * devicePixelRatio }; sz(); addEventListener('resize', sz);
+  for (let i = 0; i < Math.min(140, innerWidth / 9); i++) F.push({ x: Math.random(), y: Math.random(), r: .7 + Math.random() * 2.4, v: .0005 + Math.random() * .0014, p: Math.random() * 6.28 });
   let t = 0;
-  (function loop() {
-    t += .016; x.clearRect(0, 0, W, H); for (const st of S) { x.globalAlpha = .35 + .65 * Math.abs(Math.sin(t * st.s + st.p)); x.fillStyle = '#fff6d0'; x.fillRect(st.x * W, st.y * H, st.r * devicePixelRatio, st.r * devicePixelRatio) } x.globalAlpha = 1; x.fillStyle = 'rgba(255,255,255,.9)';
-    for (const f of F) {
-      f.y += f.v; f.x += Math.sin(t + f.p) * .0005 + .0002; if (f.y > 1.02) { f.y = -.02; f.x = Math.random() } if (f.x > 1.02) f.x = -.02;
-      x.beginPath(); x.arc(f.x * W, f.y * H, f.r * devicePixelRatio, 0, 6.28); x.fill();
-    }
-    requestAnimationFrame(loop);
-  })();
+  (function loop() { if (!still) { t += .016; x.clearRect(0, 0, W, H); x.fillStyle = 'rgba(255,255,255,.85)';
+    for (const f of F) { f.y += f.v; f.x += Math.sin(t + f.p) * .0004; if (f.y > 1.02) { f.y = -.02; f.x = Math.random() } x.beginPath(); x.arc(f.x * W, f.y * H, f.r * devicePixelRatio, 0, 6.28); x.fill() } }
+    requestAnimationFrame(loop) })();
 })();
 
-// PFP maker
+/* gallery stamps */
+$$('.card').forEach(c => c.onclick = () => c.classList.toggle('done'));
+
+/* PFP maker */
 (() => {
   const C = [['#cfe9ff', '#9fd0ff'], ['#ffd7df', '#ff9fb3'], ['#d9f5c8', '#8fd673'], ['#ffe8a6', '#ffc83a'], ['#1b3a6b', '#0b1f3f'], ['#d7262f', '#8f1219']];
-  const D = [['santa','Santa'],['astro','Astro'],['reindeer','Reindeer'],['elf','Elf'],['cozy','Cozy'],['ski','Ski'],['rocket','Rocket']];
-  const cv = $('#pfpc'), g = cv.getContext('2d'); let logo = new Image(); logo.src = 'aset/d_santa.webp'; let k = 0;
-  const wd = $('#ward');
+  const D = [['santa', 'Santa'], ['astro', 'Astro'], ['reindeer', 'Reindeer'], ['elf', 'Elf'], ['cozy', 'Cozy'], ['ski', 'Ski'], ['rocket', 'Rocket']];
+  const cv = $('#pfpc'), g = cv.getContext('2d'); let logo = new Image(); logo.src = 'aset/d_santa.webp'; let k = 0; const wd = $('#ward');
   D.forEach(([f, n], i) => { const b = document.createElement('button'); b.innerHTML = `<img src="aset/d_${f}.webp" alt="" loading="lazy">${n}`; if (!i) b.className = 'on';
-    b.onclick = () => { wd.querySelectorAll('button').forEach(e => e.className = ''); b.className = 'on'; logo = new Image(); logo.onload = draw; logo.src = `aset/d_${f}.webp`; $('#pfp').scrollIntoView({ behavior: 'smooth', block: 'center' }) }; wd.appendChild(b) });
-  function draw() {
-    const [a, b] = C[k]; const gr = g.createRadialGradient(500, 420, 60, 500, 500, 700); gr.addColorStop(0, a); gr.addColorStop(1, b);
-    g.fillStyle = gr; g.fillRect(0, 0, 1000, 1000);
+    b.onclick = () => { wd.querySelectorAll('button').forEach(e => e.className = ''); b.className = 'on'; logo = new Image(); logo.onload = draw; logo.src = `aset/d_${f}.webp` }; wd.appendChild(b) });
+  function draw() { const [a, b] = C[k]; const gr = g.createRadialGradient(500, 420, 60, 500, 500, 700); gr.addColorStop(0, a); gr.addColorStop(1, b); g.fillStyle = gr; g.fillRect(0, 0, 1000, 1000);
     g.fillStyle = 'rgba(255,255,255,.75)'; for (let i = 0; i < 70; i++) { const r = 3 + (i * 37 % 9); g.beginPath(); g.arc((i * 263) % 1000, (i * 151) % 1000, r, 0, 6.28); g.fill() }
-    if (logo.complete && logo.naturalWidth) g.drawImage(logo, 60, 90, 880, 880);
-  }
-  const sw = $('#sw');
-  C.forEach((c, i) => { const b = document.createElement('button'); b.style.background = c[0]; b.setAttribute('aria-label', 'Background ' + (i + 1)); if (!i) b.className = 'on'; b.onclick = () => { k = i; sw.querySelectorAll('button').forEach(e => e.className = ''); b.className = 'on'; draw() }; sw.appendChild(b) });
+    if (logo.complete && logo.naturalWidth) g.drawImage(logo, 60, 90, 880, 880) }
+  const sw = $('#sw'); C.forEach((c, i) => { const b = document.createElement('button'); b.style.background = c[0]; b.setAttribute('aria-label', 'Background ' + (i + 1)); if (!i) b.className = 'on'; b.onclick = () => { k = i; sw.querySelectorAll('button').forEach(e => e.className = ''); b.className = 'on'; draw() }; sw.appendChild(b) });
   logo.onload = draw; draw();
   $('#dl').onclick = () => { const a = document.createElement('a'); a.download = 'my-dogge-pfp.png'; a.href = cv.toDataURL('image/png'); a.click() };
 })();
 
-// music
-(() => {
-  const b = $('#mus'), a = $('#bgm'); a.volume = .5;
-  b.onclick = () => { if (a.paused) { a.play().then(() => { b.textContent = '🔔 Music: on'; b.setAttribute('aria-pressed', 'true') }).catch(() => {}) } else { a.pause(); b.textContent = '🔔 Music: off'; b.setAttribute('aria-pressed', 'false') } };
-})();
+/* music + motion */
+(() => { const b = $('#mus'), a = $('#bgm'); a.volume = .5;
+  b.onclick = () => { if (a.paused) a.play().then(() => { b.textContent = '🔔 Music: on'; b.setAttribute('aria-pressed', 'true') }).catch(() => {}); else { a.pause(); b.textContent = '🔔 Music: off'; b.setAttribute('aria-pressed', 'false') } };
+  const pm = $('#pm'); pm.onclick = () => { still = !still; pm.textContent = still ? 'Play motion' : 'Pause motion'; frame() };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { still = true; pm.textContent = 'Play motion' } })();
 </script>
 </body>
 </html>
