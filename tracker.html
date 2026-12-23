@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dogge Flight Tracker · Dogge's Christmas ($DOGGMAS)</title>
+<title>Dogge Flight Tracker · Dogge's Christmas ($DOGGE)</title>
 <meta name="description" content="On Christmas Eve Dogge flies his candy-cane rocket around the world, following midnight from city to city. Track him live and ask him to stop by.">
 <meta property="og:title" content="Dogge Flight Tracker 🚀🎁">
 <meta property="og:description" content="Follow Dogge's candy-cane rocket around the world on Christmas Eve.">
@@ -67,7 +67,7 @@ select{width:100%;font:800 16px Nunito;color:var(--snow);background:#060d22;bord
  </section>
 </main>
 
-<script src="aset3d/config.js?v=rh2"></script>
+<script src="aset3d/config.js?v=live2"></script>
 <script src="aset3d/sub.js"></script>
 <script>
 (() => {
@@ -200,7 +200,7 @@ function showPick() {
 }
 $('pick').value = pick; showPick();
 $('pick').onchange = e => { pick = e.target.value; localStorage.setItem('dogge-city', pick); showPick() };
-$('share').onclick = () => shareX(`I asked Dogge to bring gifts to ${pick} this Christmas Eve 🚀🎁\nHe says he'll be there around midnight. Track his rocket:\n\ndogge.site/tracker.html\n@DoggMasCoin $DOGGMAS`);
+$('share').onclick = () => shareX(`I asked Dogge to bring gifts to ${pick} this Christmas Eve 🚀🎁\nHe says he'll be there around midnight. Track his rocket:\n\ndogge.site/tracker.html\n@DoggMasCoin $DOGGE`);
 })();
 </script>
 </body>

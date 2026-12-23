@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>Catch the Dogge · Dogge's Christmas ($DOGGMAS)</title>
+<title>Catch the Dogge · Dogge's Christmas ($DOGGE)</title>
 <meta name="description" content="Dogge's rocket is coming home for Christmas. Move the tower arms and catch it before it hits the snow.">
 <meta property="og:title" content="Catch the Dogge 🚀🎄">
 <meta property="og:description" content="His rocket is coming home for Christmas. Can you catch it?">
@@ -65,7 +65,7 @@
  </div>
 </main>
 
-<script src="aset3d/config.js?v=rh2"></script>
+<script src="aset3d/config.js?v=live2"></script>
 <script src="aset3d/sub.js"></script>
 <script>
 (() => {
@@ -114,7 +114,7 @@ const keys = {};
 addEventListener('keydown', e => { keys[e.key.toLowerCase()] = 1; if (['arrowleft', 'arrowright', ' '].includes(e.key.toLowerCase()) && run) e.preventDefault() });
 addEventListener('keyup', e => keys[e.key.toLowerCase()] = 0);
 $('go').onclick = start; $('again').onclick = start;
-$('share').onclick = () => shareX(`I caught Dogge's rocket ${catches} times and scored ${score} 🚀🎄\nHe still refuses to land like a normal dog.\n\nYour turn: dogge.site/catch.html\n@DoggMasCoin $DOGGMAS`);
+$('share').onclick = () => shareX(`I caught Dogge's rocket ${catches} times and scored ${score} 🚀🎄\nHe still refuses to land like a normal dog.\n\nYour turn: dogge.site/catch.html\n@DoggMasCoin $DOGGE`);
 
 // drawing
 function stripes(x, y, w, h) {

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Naughty or Nice? · Dogge's Christmas ($DOGGMAS)</title>
+<title>Naughty or Nice? · Dogge's Christmas ($DOGGE)</title>
 <meta name="description" content="Paste a Robinhood Chain wallet address. Dogge reads the public chain and decides: naughty or nice. Read-only, no wallet connection.">
 <meta property="og:title" content="Are you on Dogge's list? 📜">
 <meta property="og:description" content="Paste a wallet. Dogge checks it twice. Naughty or nice?">
@@ -58,7 +58,7 @@ input:focus{outline:2px solid var(--gold);border-color:transparent}
    <div class="facts">
     <div class="card"><small>TRANSACTIONS SENT</small><b id="fTx">–</b></div>
     <div class="card"><small>WALLET TYPE</small><b id="fType">–</b></div>
-    <div class="card"><small>$DOGGMAS</small><b id="fHold">–</b></div>
+    <div class="card"><small>$DOGGE</small><b id="fHold">–</b></div>
    </div>
    <div class="row"><button class="pill gold" id="dl">Download my card</button><button class="pill ghost" id="share">Share on X</button><button class="pill ghost" id="again">Check another</button></div>
    <p class="note" style="margin-top:10px">Just for fun. The verdict is a joke built from public chain data. It says nothing about anyone's real character, and it is not financial advice.</p>
@@ -66,7 +66,7 @@ input:focus{outline:2px solid var(--gold);border-color:transparent}
  </section>
 </main>
 
-<script src="aset3d/config.js?v=rh2"></script>
+<script src="aset3d/config.js?v=live2"></script>
 <script src="aset3d/sub.js"></script>
 <script>
 (() => {
@@ -106,11 +106,11 @@ function verdict(a, tx, bal, isContract, holder) {
   const h = hash(a.toLowerCase()), gift = GIFTS[h % GIFTS.length];
   let nice, title, line;
   if (isContract) { nice = false; title = 'NAUGHTY'; line = "That's a smart contract, not a human. Robots get coal." }
-  else if (holder === true) { nice = true; title = 'NICE'; line = "On Dogge's list. Holds $DOGGMAS. Good human." }
+  else if (holder === true) { nice = true; title = 'NICE'; line = "On Dogge's list. Holds $DOGGE. Good human." }
   else if (tx === 0 && bal === 0n) { nice = true; title = 'NICE'; line = 'Brand new wallet. Too fresh to be naughty.' }
   else if (tx > 2000) { nice = (h % 3) !== 0; title = nice ? 'NICE' : 'NAUGHTY'; line = `${tx.toLocaleString('en')} transactions. Dogge thinks you might be an elf on overtime.` }
   else { nice = (h % 100) >= 38; title = nice ? 'NICE' : 'NAUGHTY'; line = (nice ? NICE : NAUGHTY)[(h >>> 8) % 6] }
-  if (holder === false && !isContract) line += ' Not on the $DOGGMAS list yet, though.';
+  if (holder === false && !isContract) line += ' Not on the $DOGGE list yet, though.';
   last = { a, nice, title, line, gift, tx };
   $('fTx').textContent = tx.toLocaleString('en');
   $('fType').textContent = isContract ? 'Contract' : tx === 0 ? 'Brand new' : tx > 2000 ? 'Very busy' : 'Human';
@@ -134,7 +134,7 @@ function drawCard() {
   // reason
   g.fillStyle = '#f4f7ff'; g.font = '800 30px Nunito'; wrap(g, L.line, 62, 410, 600, 38);
   g.fillStyle = '#ffcf3f'; g.font = '800 26px Nunito'; wrap(g, "Gift: " + L.gift, 62, 512, 600, 34);
-  g.fillStyle = '#aab6d3'; g.font = '800 22px Nunito'; g.fillText('dogge.site/nice.html  ·  @DoggMasCoin  ·  $DOGGMAS', 62, 590);
+  g.fillStyle = '#aab6d3'; g.font = '800 22px Nunito'; g.fillText('dogge.site/nice.html  ·  @DoggMasCoin  ·  $DOGGE', 62, 590);
 }
 function wrap(g, t, x, y, mw, lh) { const w = t.split(' '); let l = ''; for (const s of w) { const tt = l ? l + ' ' + s : s; if (g.measureText(tt).width > mw && l) { g.fillText(l, x, y); l = s; y += lh } else l = tt } g.fillText(l, x, y) }
 
@@ -142,7 +142,7 @@ $('check').onclick = check;
 $('addr').addEventListener('keydown', e => { if (e.key === 'Enter') check() });
 $('again').onclick = () => { $('res').classList.remove('on'); $('addr').value = ''; $('addr').focus(); scrollTo({ top: 0, behavior: 'smooth' }) };
 $('dl').onclick = () => { const a = document.createElement('a'); a.download = 'dogge-list-' + (last.nice ? 'nice' : 'naughty') + '.png'; a.href = $('card').toDataURL('image/png'); a.click() };
-$('share').onclick = () => shareX(`Dogge checked my wallet twice.\nVerdict: ${last.title} ${last.nice ? '😇' : '😈'}\n"${last.line}"\nMy gift: ${last.gift} 🎁\n\nAre you on the list? dogge.site/nice.html\n@DoggMasCoin $DOGGMAS`);
+$('share').onclick = () => shareX(`Dogge checked my wallet twice.\nVerdict: ${last.title} ${last.nice ? '😇' : '😈'}\n"${last.line}"\nMy gift: ${last.gift} 🎁\n\nAre you on the list? dogge.site/nice.html\n@DoggMasCoin $DOGGE`);
 document.fonts && document.fonts.ready.then(() => { if (last) drawCard() });
 })();
 </script>
