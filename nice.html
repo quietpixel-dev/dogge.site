@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Naughty or Nice? · Dogge's Christmas ($DOGGMAS)</title>
-<meta name="description" content="Paste a Solana wallet address. Dogge reads the public chain and decides: naughty or nice. Read-only, no wallet connection.">
+<meta name="description" content="Paste a Robinhood Chain wallet address. Dogge reads the public chain and decides: naughty or nice. Read-only, no wallet connection.">
 <meta property="og:title" content="Are you on Dogge's list? 📜">
 <meta property="og:description" content="Paste a wallet. Dogge checks it twice. Naughty or nice?">
 <meta property="og:image" content="https://dogge.site/aset/og-nice.jpg">
@@ -42,11 +42,11 @@ input:focus{outline:2px solid var(--gold);border-color:transparent}
 <main class="wrap">
  <section class="hero">
   <h1>Naughty <em>or Nice?</em></h1>
-  <p class="lead">Dogge made a list of every wallet on Solana. Paste an address and he will check it twice, read the public chain and give his verdict. He is very fair. Mostly.</p>
+  <p class="lead">Dogge made a list of every wallet on Robinhood Chain. Paste an address and he will check it twice, read the public chain and give his verdict. He is very fair. Mostly.</p>
   <div class="grid">
    <div class="card ask">
-    <label for="addr">Wallet address (Solana)</label>
-    <div class="in"><input id="addr" placeholder="Solana address…" autocomplete="off" spellcheck="false"><button class="pill gold" id="check">Check the list</button></div>
+    <label for="addr">Wallet address (Robinhood Chain)</label>
+    <div class="in"><input id="addr" placeholder="0x…" autocomplete="off" spellcheck="false"><button class="pill gold" id="check">Check the list</button></div>
     <div class="err" id="err"></div>
     <div class="load" id="load"><div class="sp"></div><span id="loadT">Dogge is reading the chain…</span></div>
     <div class="safe">🔒 <span>Read-only. Dogge only reads public data from the chain. He never asks you to connect a wallet, sign anything or share a seed phrase. If a site asks you to, it is not Dogge.</span></div>
@@ -66,7 +66,7 @@ input:focus{outline:2px solid var(--gold);border-color:transparent}
  </section>
 </main>
 
-<script src="aset3d/config.js?v=sol1"></script>
+<script src="aset3d/config.js?v=rh2"></script>
 <script src="aset3d/sub.js"></script>
 <script>
 (() => {
@@ -88,18 +88,16 @@ let last = null;
 
 async function check() {
   const a = $('addr').value.trim(); $('err').textContent = '';
-  if (!/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(a)) { $('err').textContent = 'That does not look like a Solana wallet address (32 to 44 letters and numbers).'; return }
+  if (!/^0x[0-9a-fA-F]{40}$/.test(a)) { $('err').textContent = 'That does not look like a wallet address. It should start with 0x and have 42 characters.'; return }
   $('load').classList.add('on'); $('res').classList.remove('on'); $('check').disabled = true;
   try {
-    const [sigs, bal, info] = await Promise.all([rpc('getSignaturesForAddress', [a, { limit: 1000 }]), rpc('getBalance', [a]), rpc('getAccountInfo', [a, { encoding: 'base64' }])]);
+    const [nonce, bal, code] = await Promise.all([rpc('eth_getTransactionCount', [a, 'latest']), rpc('eth_getBalance', [a, 'latest']), rpc('eth_getCode', [a, 'latest'])]);
     let holder = null;
-    if (D.CA && /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(D.CA)) {
-      try { const r = await rpc('getTokenAccountsByOwner', [a, { mint: D.CA }, { encoding: 'jsonParsed' }]); holder = (r.value || []).some(t => +t.account.data.parsed.info.tokenAmount.amount > 0) } catch (e) { holder = null }
+    if (D.CA && /^0x[0-9a-fA-F]{40}$/.test(D.CA)) {
+      try { const r = await rpc('eth_call', [{ to: D.CA, data: '0x70a08231' + a.slice(2).toLowerCase().padStart(64, '0') }, 'latest']); holder = BigInt(r || '0x0') > 0n } catch (e) { holder = null }
     }
-    const tx = (sigs || []).length, v = info && info.value;
-    verdict(a, tx, BigInt((bal && bal.value) || 0), !!(v && v.executable), holder);
+    verdict(a, parseInt(nonce, 16), BigInt(bal), code && code !== '0x', holder);
   } catch (e) {
-    console.warn('dogge check', e);
     $('err').textContent = 'Dogge could not reach the chain right now. Try again in a moment.';
   } finally { $('load').classList.remove('on'); $('check').disabled = false }
 }
@@ -110,12 +108,12 @@ function verdict(a, tx, bal, isContract, holder) {
   if (isContract) { nice = false; title = 'NAUGHTY'; line = "That's a smart contract, not a human. Robots get coal." }
   else if (holder === true) { nice = true; title = 'NICE'; line = "On Dogge's list. Holds $DOGGMAS. Good human." }
   else if (tx === 0 && bal === 0n) { nice = true; title = 'NICE'; line = 'Brand new wallet. Too fresh to be naughty.' }
-  else if (tx >= 1000) { nice = (h % 3) !== 0; title = nice ? 'NICE' : 'NAUGHTY'; line = `${tx.toLocaleString('en')} transactions. Dogge thinks you might be an elf on overtime.` }
+  else if (tx > 2000) { nice = (h % 3) !== 0; title = nice ? 'NICE' : 'NAUGHTY'; line = `${tx.toLocaleString('en')} transactions. Dogge thinks you might be an elf on overtime.` }
   else { nice = (h % 100) >= 38; title = nice ? 'NICE' : 'NAUGHTY'; line = (nice ? NICE : NAUGHTY)[(h >>> 8) % 6] }
   if (holder === false && !isContract) line += ' Not on the $DOGGMAS list yet, though.';
   last = { a, nice, title, line, gift, tx };
   $('fTx').textContent = tx.toLocaleString('en');
-  $('fType').textContent = isContract ? 'Contract' : tx === 0 ? 'Brand new' : tx >= 1000 ? 'Very busy' : 'Human';
+  $('fType').textContent = isContract ? 'Contract' : tx === 0 ? 'Brand new' : tx > 2000 ? 'Very busy' : 'Human';
   $('fHold').textContent = holder === null ? (D.CA ? '–' : 'Soon') : holder ? 'Holder ✓' : 'Not yet';
   drawCard(); $('res').classList.add('on'); $('res').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
