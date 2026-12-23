@@ -8,11 +8,12 @@
   nav.innerHTML = '<a class="brand" href="./"><img src="aset/paw.svg" alt="">Dogge</a>' +
     '<div class="links">' + L.map(([h, t]) => `<a href="${h}"${h === here ? ' class="on"' : ''}>${t}</a>`).join('') + '</div>' +
     `<div class="right"><a class="xl" href="${D.X}" target="_blank" rel="noopener" aria-label="Dogge on X">${x}</a>` +
+    `<a class="xl" href="${D.TG || 'https://t.me/DoggMasCoin'}" target="_blank" rel="noopener" aria-label="Dogge on Telegram"><svg viewBox="0 0 24 24" fill="#fff"><path d="M21.9 4.3 18.7 19.5c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.2-8.3c.4-.4-.1-.6-.6-.2L6.1 13.2l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6l19.1-7.4c.9-.3 1.7.2 1.4 1.6Z"/></svg></a>` +
     '<a class="pill gold sm buy" href="./#token" aria-disabled="true">Buy</a></div>';
   document.body.prepend(nav);
   const f = document.createElement('footer');
   f.innerHTML = '<div class="wrap"><p>Dogge\'s Christmas is a meme coin made for fun. It is not affiliated with Dogecoin, SpaceX, NORAD or any company. Nothing here is investment advice: meme coins have no promised value and you can lose everything you put in. Dogge never asks you to connect a wallet, sign anything or share a seed phrase.</p>' +
-    `<div class="fl"><a href="./">Home</a>${L.map(([h, t]) => `<a href="${h}">${t}</a>`).join('')}<a href="${D.X}" target="_blank" rel="noopener">@DoggMasCoin on X</a></div></div>`;
+    `<div class="fl"><a href="./">Home</a>${L.map(([h, t]) => `<a href="${h}">${t}</a>`).join('')}<a href="${D.X}" target="_blank" rel="noopener">@DoggMasCoin on X</a><a href="${D.TG || 'https://t.me/DoggMasCoin'}" target="_blank" rel="noopener">Telegram</a></div></div>`;
   document.body.append(f);
   if (D.BUY_URL) document.querySelectorAll('.buy').forEach(b => { b.href = D.BUY_URL; b.target = '_blank'; b.rel = 'noopener'; b.removeAttribute('aria-disabled') });
 
